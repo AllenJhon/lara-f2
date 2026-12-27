@@ -40,22 +40,22 @@ struct VarCleanView: View {
 
     var body: some View {
         List {
-            Section("状态") {
-                Text(cleanupok
-                     ? "已通过沙盒逃逸启用清理。"
-                     : "仅检测。沙盒逃逸后可删除匹配路径。")
+            Section("Status") {
+                Text(L(cleanupok
+                     ? "Cleanup enabled via sandbox escape."
+                     : "Detection only. Escape the sandbox to delete matched paths."))
                     .foregroundColor(.secondary)
 
                 if let statusmsg, !statusmsg.isEmpty {
-                    Text(statusmsg)
+                    Text(L(statusmsg))
                         .foregroundColor(.secondary)
                         .font(.footnote)
                 }
             }
 
             if groups.isEmpty && !isrefreshing {
-                Section("匹配项") {
-                    Text("未发现 VarCleanRules.json 中的黑名单残留。")
+                Section("Matches") {
+                    Text("No blacklisted residue from VarCleanRules.json was found.")
                         .foregroundColor(.secondary)
                 }
             } else {
@@ -105,12 +105,12 @@ struct VarCleanView: View {
                 }
                 .disabled(isrefreshing || isdeleting)
 
-                Button(selectedcount == 0 ? "全选" : "清空") {
+                Button(L(selectedcount == 0 ? "Select All" : "Clear")) {
                     toggleselection()
                 }
                 .disabled(!cleanupok || groups.isEmpty || isdeleting)
 
-                Button("清理") {
+                Button("Clean") {
                     showdeleteconfirm = true
                 }
                 .disabled(!cleanupok || selectedcount == 0 || isdeleting)
@@ -119,13 +119,13 @@ struct VarCleanView: View {
         .task {
             await refresh()
         }
-        .alert("删除 Selected Items?", isPresented: $showdeleteconfirm) {
-            Button("取消", role: .cancel) {}
-            Button("删除", role: .destructive) {
+        .alert("Delete Selected Items?", isPresented: $showdeleteconfirm) {
+            Button("Cancel", role: .cancel) {}
+            Button("Delete", role: .destructive) {
                 Task { await deleteselected() }
             }
         } message: {
-            Text("删除 \(selectedcount) matched path\(selectedcount == 1 ? "" : "s")?")
+            Text(LF("Delete %d matched paths?", selectedcount))
         }
     }
 
@@ -153,7 +153,7 @@ struct VarCleanView: View {
             statusmsg = nil
         } else {
             let matchcount = groups.reduce(0) { $0 + $1.items.count }
-            statusmsg = "Found \(matchcount) matched path\(matchcount == 1 ? "" : "s")."
+            statusmsg = LF("Found %d matched paths.", matchcount)
         }
     }
 
@@ -185,9 +185,9 @@ struct VarCleanView: View {
         }
 
         if failures.isEmpty {
-            statusmsg = "删除d \(deletedcount) path\(deletedcount == 1 ? "" : "s")."
+            statusmsg = LF("Deleted %d paths.", deletedcount)
         } else {
-            statusmsg = "删除d \(deletedcount) path\(deletedcount == 1 ? "" : "s"), failed \(failures.count)."
+            statusmsg = LF("Deleted %d paths, failed %d.", deletedcount, failures.count)
         }
 
         await refresh()

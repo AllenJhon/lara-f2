@@ -69,7 +69,7 @@ struct santanderfileview: View {
 
             case let .error(err):
                 ScrollView {
-                    Text(err)
+                    Text(L(err))
                         .font(.system(.body, design: .monospaced))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding()
@@ -88,7 +88,7 @@ struct santanderfileview: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if caneditfile {
-                    Button(editing ? "保存" : "编辑") {
+                    Button(L(editing ? "Save" : "Edit")) {
                         if editing {
                             save()
                         } else {
@@ -107,7 +107,7 @@ struct santanderfileview: View {
             }
         }
         .alert(item: $msg) { msg in
-            Alert(title: Text(msg.title), message: Text(msg.text), dismissButton: .default(Text("确定")))
+            Alert(title: Text(msg.title), message: Text(msg.text), dismissButton: .default(Text("OK")))
         }
         .fileExporter(
             isPresented: $showexport,
@@ -116,7 +116,7 @@ struct santanderfileview: View {
             defaultFilename: item.name
         ) { result in
             if case .failure(let err) = result {
-                msg = santandermsg(title: "导出失败", text: err.localizedDescription)
+                msg = santandermsg(title: "Export Failed", text: err.localizedDescription)
             }
         }
     }
@@ -151,7 +151,7 @@ struct santanderfileview: View {
 
     private func startedit() {
         guard editable else {
-            msg = santandermsg(title: "无法编辑", text: "此文件类型无法在查看器中编辑。")
+            msg = santandermsg(title: "Edit Unavailable", text: "This file type isn't editable in the viewer.")
             return
         }
         editing = true
@@ -176,8 +176,8 @@ struct santanderfileview: View {
                 )
             } catch {
                 msg = santandermsg(
-                    title: "保存失败",
-                    text: "Plist 格式无效。"
+                    title: "Save Failed",
+                    text: "Invalid plist format."
                 )
                 return
             }
@@ -190,12 +190,12 @@ struct santanderfileview: View {
             editing = false
             original = text
             preview = .text(text, true)
-            msg = santandermsg(title: "已保存", text: "文件已更新。")
+            msg = santandermsg(title: "Saved", text: "File updated.")
             if !readsbx {
                 exporturl = santanderfs.preparetemp(item: item, readsbx: readsbx, maxbytes: 128 * 1024 * 1024)
             }
         } else {
-            msg = santandermsg(title: "保存失败", text: writevfs ? "VFS 覆盖失败。" : "无法写入文件。")
+            msg = santandermsg(title: "Save Failed", text: writevfs ? "VFS overwrite failed." : "Unable to write file.")
         }
     }
 

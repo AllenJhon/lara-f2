@@ -19,9 +19,9 @@ struct importedfont: Identifiable, Codable {
 }
 
 enum styletarget: String, CaseIterable {
-    case standard = "标准"
-    case mono = "等宽"
-    case italic = "斜体"
+    case standard = "Standard"
+    case mono = "Mono"
+    case italic = "Italic"
 
     var path: String {
         switch self {
@@ -46,7 +46,7 @@ struct FontPicker: View {
             List {
                 Section {
                     if repostore.repos.isEmpty {
-                        Text("尚未添加源。")
+                        Text("No repos added yet.")
                             .foregroundColor(.secondary)
                     }
                 }
@@ -59,13 +59,13 @@ struct FontPicker: View {
                             }
                         } else {
                             HStack {
-                                Text("加载中…")
+                                Text("Loading...")
                                 Spacer()
                                 
                                 if repo.isloading {
                                     ProgressView()
                                 } else if let error = repo.error {
-                                    Text(error)
+                                    Text(L(error))
                                         .font(.caption)
                                         .foregroundColor(.orange)
                                 }
@@ -83,15 +83,15 @@ struct FontPicker: View {
                                 repoemojirow(mgr: mgr, repo: repodata, emoji: emoji, repostore: repostore, emojipath: emojipath)
                             }
                         } header: {
-                            Text("表情符号 — \(repodata.name)")
+                            Text("Emojis — \(repodata.name)")
                         }
                     }
                 }
 	                
                 Section {
-                    Picker("目标样式", selection: $selectedTarget) {
+                    Picker("Target Style", selection: $selectedTarget) {
                         ForEach(styletarget.allCases, id: \.self) { target in
-                            Text(target.rawValue).tag(target)
+                            Text(L(target.rawValue)).tag(target)
                         }
                     }
                     .pickerStyle(.segmented)
@@ -115,25 +115,25 @@ struct FontPicker: View {
                         }
                     }
                     
-                    Button("导入字体") {
+                    Button("Import Font") {
                         showimporter = true
                     }
                 } header: {
-                    Text("设置")
+                    Text("Settings")
                 } footer: {
-                    Text("部分自定义字体无法用于应用图标等内容，有些则完全无法使用。如希望字体生效，请在[此处](https://neonmodder123.github.io/lara-font-patcher/)修补你的 .ttf 文件。")
+                    Text("Some custom fonts will not work for app icons and other stuff, some will not work at all. If you want them to work, patch your .ttf [here](https://neonmodder123.github.io/lara-font-patcher/).")
                 }
                 
                 Section {
-                    Text(globallogger.logs.last ?? "暂无日志")
+                    Text(globallogger.logs.last ?? L("No logs yet"))
                         .font(.system(size: 13, design: .monospaced))
                     
-                    Button("注销") {
+                    Button("Respring") {
                         mgr.respring()
                     }
                 }
             }
-            .navigationTitle("字体覆盖")
+            .navigationTitle("Font Overwrite")
             .task {
                 await repostore.refreshrepos()
             }
@@ -164,7 +164,7 @@ struct FontPicker: View {
     func importfont(_ url: URL) {
         let fm = FileManager.default
         let dir = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("自定义")
+            .appendingPathComponent("Custom")
         try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         let dest = dir.appendingPathComponent(url.lastPathComponent)
 
@@ -361,7 +361,7 @@ private struct repoemojirow: View {
                 Text(emoji.name)
 				if let remoteurl = URL(string: emoji.url),
            			remoteurl.pathExtension.lowercased() != "ttc" {
-            		Text("不是 .ttc")
+            		Text("not .ttc")
                 	.font(.caption2)
                 	.foregroundColor(.red)
                 	.padding(.horizontal, 5)
@@ -416,7 +416,7 @@ struct FontRepoView: View {
                             if repo.isloading {
                                 ProgressView()
                             } else if let error = repo.error {
-                                Text(error)
+                                Text(L(error))
                                     .font(.caption)
                                     .foregroundColor(.orange)
                             } else if !isdefaultrepo(repo.url) {
@@ -432,18 +432,18 @@ struct FontRepoView: View {
                                 Button(role: .destructive) {
                                     repostore.removerepo(repo.url)
                                 } label: {
-                                    Text("移除")
+                                    Text("Remove")
                                 }
                             }
                         }
                     }
                 } header: {
-                    Text("源")
+                    Text("Repos")
                 } footer: {
-                    Text("在 GitHub 上复刻[模板仓库](https://github.com/rooootdev/larafonts/)并在其中添加自定义字体，即可创建仓库。")
+                    Text("Make a repo by forking the [template repo](https://github.com/rooootdev/larafonts/) on GitHub and adding your custom fonts there.")
                 }
             }
-            .navigationTitle("字体源")
+            .navigationTitle("Font Repos")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
@@ -462,17 +462,17 @@ struct FontRepoView: View {
                     }
                 }
             }
-            .alert("添加字体源", isPresented: $showaddrepo) {
+            .alert("Add Font Repo", isPresented: $showaddrepo) {
                 TextField("URL:", text: $newrepourl)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                     .autocorrectionDisabled()
-                Button("添加") {
+                Button("Add") {
                     Task { await repostore.addrepo(newrepourl) }
                 }
-                Button("取消", role: .cancel) {}
+                Button("Cancel", role: .cancel) {}
             } message: {
-                Text("示例：\n\(defaultrepo)")
+                Text(LF("Example:\n%@", defaultrepo))
             }
         }
     }

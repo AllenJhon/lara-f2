@@ -10,8 +10,8 @@ import PDFKit
 import UniformTypeIdentifiers
 
 enum replaceoption: String, CaseIterable, Identifiable {
-    case photos = "照片"
-    case files = "文件"
+    case photos = "Photos"
+    case files = "Files"
     
     var id: String { self.rawValue }
 }
@@ -87,10 +87,10 @@ struct CardView: View {
                     Spacer()
                 }
 
-                Picker("替换", selection: $selected) {
-                    Text("选择… ").tag(replaceoption?.none)
+                Picker("Replace", selection: $selected) {
+                    Text("Select... ").tag(replaceoption?.none)
                     ForEach(replaceoption.allCases) { option in
-                        Text(option.rawValue).tag(Optional(option))
+                        Text(L(option.rawValue)).tag(Optional(option))
                     }
                 }
                 .pickerStyle(MenuPickerStyle())
@@ -100,12 +100,12 @@ struct CardView: View {
                     selected = nil
                 }
 
-                Button("恢复") {
+                Button("Restore") {
                     onrestore(card)
                 }
                 .foregroundColor(.red)
 
-                Button("编辑卡号") {
+                Button("Edit Card Number") {
                     oneditnum(card)
                 }
             }
@@ -121,22 +121,22 @@ struct CardView: View {
                     if working {
                         HStack {
                             ProgressView()
-                            Text("正在扫描...")
+                            Text("Scanning...")
                         }
                     } else {
-                        Text("刷新")
+                        Text("Refresh")
                     }
                 }
                 .disabled(working)
             } header: {
-                Text("操作")
+                Text("Actions")
             } footer: {
-                Text("先使用 SBX，覆盖失败时回退到 VFS。\n在[此处](https://dynalist.io/d/ldKY6rbMR3LPnWz4fTvf_HCh)获取卡片图片。")
+                Text("Uses SBX first and falls back to VFS for overwrite.\nGet card images [here](https://dynalist.io/d/ldKY6rbMR3LPnWz4fTvf_HCh).")
             }
 
             if cards.isEmpty {
                 Section {
-                    Text("未找到卡片。")
+                    Text("No cards found.")
                         .foregroundColor(.secondary)
                 }
             } else {
@@ -182,7 +182,7 @@ struct CardView: View {
                             Text("drkm9743")
                                 .font(.headline)
 
-                            Text("灵感来源。")
+                            Text("Inspiration.")
                                 .font(.subheadline)
                                 .foregroundColor(Color.secondary)
                         }
@@ -196,12 +196,12 @@ struct CardView: View {
                         }
                     }
                 } header: {
-                    Text("致谢")
+                    Text("Credits")
                 }
             }
         }
-        .navigationTitle("卡片覆盖")
-        .alert("状态", isPresented: Binding(
+        .navigationTitle("Card Overwrite")
+        .alert("Status", isPresented: Binding(
             get: { status != nil },
             set: { presented in
                 if !presented {
@@ -211,36 +211,36 @@ struct CardView: View {
             }
         )) {
             if promptforrespring {
-                Button("注销") {
+                Button("Respring") {
                     status = nil
                     promptforrespring = false
                     mgr.respring()
                 }
-                Button("稍后", role: .cancel) {
+                Button("Later", role: .cancel) {
                     status = nil
                     promptforrespring = false
                 }
             } else {
-                Button("确定") { status = nil }
+                Button("OK") { status = nil }
             }
         } message: {
-            Text(status ?? "")
+            Text(L(status ?? ""))
         }
-        .alert("编辑卡号", isPresented: $shownumbereditor) {
-            TextField("后缀", text: $cardnuminput)
-            Button("保存") {
+        .alert("Edit Card Number", isPresented: $shownumbereditor) {
+            TextField("Suffix", text: $cardnuminput)
+            Button("Save") {
                 if let card = pendingnumcard {
                     applycardnum(card: card, newsuffix: cardnuminput)
                 }
             }
             if let card = pendingnumcard, haspassjsonbackup(card: card) {
-                Button("恢复原始", role: .destructive) {
+                Button("Restore Original", role: .destructive) {
                     restorepassjson(card: card)
                 }
             }
-            Button("取消", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         } message: {
-            Text(currentcardnum.isEmpty ? "当前后缀：（无）" : "当前后缀：\(currentcardnum)")
+            Text(currentcardnum.isEmpty ? L("Current suffix: (none)") : LF("Current suffix: %@", currentcardnum))
         }
         .sheet(isPresented: $showimgpicker) {
             ImagePicker(imageData: $pickedimgdata)
@@ -289,11 +289,11 @@ struct CardView: View {
         let passdirs = ["/var/mobile/Library/Passes", "/private/var/mobile/Library/Passes"]
         for container in passdirs {
             let topentries = listdir(container)
-            for primary in ["卡片", "通行证", "钱包"] where topentries.contains(primary) {
+            for primary in ["Cards", "Passes", "Wallet"] where topentries.contains(primary) {
                 let candidate = joinpath(container, primary)
                 let bundles = collectcardbundles(in: candidate)
                 if !bundles.isEmpty { return bundles }
-                let nested = joinpath(candidate, "卡片")
+                let nested = joinpath(candidate, "Cards")
                 let nestedbundles = collectcardbundles(in: nested)
                 if !nestedbundles.isEmpty { return nestedbundles }
             }
@@ -414,7 +414,7 @@ struct CardView: View {
 
     private func applyreplace(card: carditem, imgdata: Data) {
         guard let image = UIImage(data: imgdata) else {
-            status = "图片数据无效"
+            status = "Invalid image data"
             return
         }
 
@@ -433,7 +433,7 @@ struct CardView: View {
         }
 
         guard let data = payload else {
-            status = "编码图片失败"
+            status = "Failed to encode image"
             return
         }
 
@@ -441,9 +441,9 @@ struct CardView: View {
         if writeprefersbx(path: card.imgpath, data: data) {
             clearcache(for: card)
             promptforrespring = true
-            status = "卡片已更新，现在注销？"
+            status = "Card updated. Respring now?"
         } else {
-            status = "覆盖卡片失败"
+            status = "Failed to overwrite card"
         }
     }
 
@@ -459,19 +459,19 @@ struct CardView: View {
     private func restoreimg(card: carditem) {
         let backuppath = card.imgpath + ".backup"
         guard FileManager.default.fileExists(atPath: backuppath) else {
-            status = "未找到备份"
+            status = "No backup found"
             return
         }
         guard let data = readprefersbx(path: backuppath, maxsize: 16 * 1024 * 1024) else {
-            status = "读取备份失败"
+            status = "Failed to read backup"
             return
         }
         if writeprefersbx(path: card.imgpath, data: data) {
             clearcache(for: card)
             promptforrespring = true
-            status = "卡片图片已恢复，现在注销？"
+            status = "Restored card image. Respring now?"
         } else {
-            status = "恢复失败"
+            status = "Restore failed"
         }
     }
 
@@ -513,7 +513,7 @@ struct CardView: View {
 
     private func applycardnum(card: carditem, newsuffix: String) {
         guard var json = (readpassjson(for: card)).flatMap({ try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }) else {
-            status = "读取 pass.json 失败"
+            status = "Failed to read pass.json"
             return
         }
         backuppassjsonifneeded(card: card)
@@ -524,34 +524,34 @@ struct CardView: View {
             json["primaryAccountSuffix"] = trimmed
         }
         guard let data = try? JSONSerialization.data(withJSONObject: json, options: [.prettyPrinted, .sortedKeys]) else {
-            status = "编码 pass.json 失败"
+            status = "Failed to encode pass.json"
             return
         }
         if writeprefersbx(path: passjsonpath(for: card), data: data) {
             clearcache(for: card)
             currentcardnum = trimmed
-            status = "卡号已更新"
+            status = "Card number updated"
         } else {
-            status = "更新 pass.json 失败"
+            status = "Failed to update pass.json"
         }
     }
 
     private func restorepassjson(card: carditem) {
         let backup = passjsonbackuppath(for: card)
         guard FileManager.default.fileExists(atPath: backup) else {
-            status = "无 pass.json 备份"
+            status = "No pass.json backup"
             return
         }
         guard let data = readprefersbx(path: backup, maxsize: 512 * 1024) else {
-            status = "读取备份失败"
+            status = "Failed to read backup"
             return
         }
         if writeprefersbx(path: passjsonpath(for: card), data: data) {
             clearcache(for: card)
             currentcardnum = readcardnum(for: card) ?? ""
-            status = "pass.json 已恢复"
+            status = "Restored pass.json"
         } else {
-            status = "恢复 pass.json 失败"
+            status = "Failed to restore pass.json"
         }
     }
 

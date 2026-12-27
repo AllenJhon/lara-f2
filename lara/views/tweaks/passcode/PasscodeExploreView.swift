@@ -64,18 +64,18 @@ struct PasscodeExploreView: View {
         .sheet(isPresented: $showRepoMgr) {
             PasscodeRepoView()
         }
-        .navigationTitle("浏览密码主题")
+        .navigationTitle("Explore Passcode Themes")
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $searchTerm, prompt: "搜索主题或作者")
+        .searchable(text: $searchTerm, prompt: "Search themes or authors")
         .refreshable { await gallery.loadThemes(forceRefresh: true) }
         .task { if gallery.themes.isEmpty { await gallery.loadThemes() } }
-        .alert("密码主题", isPresented: Binding(get: { alertMessage != nil }, set: { if !$0 { alertMessage = nil } })) { Button("确定", role: .cancel) {} } message: { Text(alertMessage ?? "") }
+        .alert("Passcode Themes", isPresented: Binding(get: { alertMessage != nil }, set: { if !$0 { alertMessage = nil } })) { Button("OK", role: .cancel) {} } message: { Text(L(alertMessage ?? "")) }
     }
 
     private var loadingView: some View {
         VStack(spacing: 12) {
             ProgressView().controlSize(.large)
-            Text("加载主题中…")
+            Text("Loading themes…")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -85,12 +85,12 @@ struct PasscodeExploreView: View {
 
     private func errorView(_ message: String) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("无法加载主题。")
+            Text("Could not load themes.")
                 .font(.headline)
-            Text(message)
+            Text(L(message))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            Button("重试") { Task { await gallery.loadThemes(forceRefresh: true) } }
+            Button("Retry") { Task { await gallery.loadThemes(forceRefresh: true) } }
             .buttonStyle(.borderedProminent)
         }
         .padding()
@@ -148,7 +148,7 @@ private struct PasscodeGalleryCard: View {
                 Button(action: onDownload) {
                     HStack {
                         if isDownloading { ProgressView().controlSize(.small).tint(.white) } else { Image(systemName: "arrow.down.circle") }
-                        Text("导入主题")
+                        Text("Import Theme")
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)

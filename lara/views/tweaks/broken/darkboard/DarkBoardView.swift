@@ -58,7 +58,7 @@ struct DarkBoardView: View {
                 Button {
                     applyThemes()
                 } label: {
-                    Text("应用主题")
+                    Text("Apply Themes")
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(manager.selectedThemeNames.isEmpty ? Color.secondary.opacity(0.25) : Color.accentColor)
@@ -93,11 +93,11 @@ struct DarkBoardView: View {
             ThemeImportPicker(selectedURL: $pendingImportURL)
         }
         .alert(item: $alert) { alert in
-            Alert(title: Text("DarkBoard"), message: Text(alert.message), dismissButton: .default(Text("确定")))
+            Alert(title: Text("DarkBoard"), message: Text(alert.message), dismissButton: .default(Text("OK")))
         }
         .overlay {
             if manager.isApplying {
-                progressOverlay(title: "应用图标中", message: manager.applyMessage, progress: manager.applyProgress)
+                progressOverlay(title: "Applying Icons", message: manager.applyMessage, progress: manager.applyProgress)
             }
         }
         .onAppear {
@@ -115,7 +115,7 @@ struct DarkBoardView: View {
     private var helperCards: some View {
         VStack(spacing: 12) {
             if !mgr.sbxready {
-                Text("请先初始化 SBX。此图标主题工具使用 SBX 读写文件，注销后修复时恢复备份。")
+                Text("Initialize SBX first. This icon themer uses SBX-backed file reads and writes, then restores backups after the respring fixup.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding()
@@ -126,18 +126,18 @@ struct DarkBoardView: View {
 
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("主题")
+                    Text("Themes")
                         .font(.headline)
-                    Text("已导入 \(manager.themes.count) 个")
+                    Text(LF("%d imported", manager.themes.count))
                         .foregroundStyle(.secondary)
                         .font(.caption)
                 }
                 Spacer()
-                NavigationLink("浏览") {
+                NavigationLink("Explore") {
                     DarkBoardExploreView()
                 }
                 .buttonStyle(.bordered)
-                NavigationLink("覆盖项") {
+                NavigationLink("Overrides") {
                     IconOverridesView()
                 }
                 .buttonStyle(.bordered)
@@ -147,7 +147,7 @@ struct DarkBoardView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
 
             if manager.themes.isEmpty {
-                Text("导入包含 `IconBundles/<bundle-id>.png` 图标的文件夹、`.theme` 或 `.zip` 文件。")
+                Text("Import a folder, `.theme`, or `.zip` containing `IconBundles/<bundle-id>.png` icons.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding()
@@ -174,7 +174,7 @@ struct DarkBoardView: View {
 
     private func applyThemes() {
         guard mgr.sbxready else {
-            alert = DarkBoardAlert(message: "SBX 未初始化。运行漏洞利用、初始化 SBX 后再应用。")
+            alert = DarkBoardAlert(message: "SBX is not initialized. Run the exploit, initialize SBX, then apply again.")
             return
         }
 
@@ -183,9 +183,9 @@ struct DarkBoardView: View {
                 let errors = try manager.applyThemes()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                     if errors.isEmpty {
-                        alert = DarkBoardAlert(message: "图标已应用，现在注销。重新打开 lara 后再次初始化 SBX，以便注销后修复恢复原始包文件。")
+                        alert = DarkBoardAlert(message: "Icons applied. Respring now. After reopening lara, initialize SBX again so the post-respring icon fixup can restore the original bundle files.")
                     } else {
-                        alert = DarkBoardAlert(message: "应用完成，但有错误：\n\n" + errors.joined(separator: "\n\n"))
+                        alert = DarkBoardAlert(message: "Applied with some errors:\n\n" + errors.joined(separator: "\n\n"))
                     }
                 }
             } catch {
@@ -225,8 +225,8 @@ struct DarkBoardView: View {
             Color.black.opacity(0.15).ignoresSafeArea()
             VStack(spacing: 12) {
                 ProgressView(value: progress, total: 1.0)
-                Text(title).font(.headline)
-                Text(message)
+                Text(L(title)).font(.headline)
+                Text(L(message))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -267,7 +267,7 @@ private struct ThemeCardView: View {
                         }
                     }
                 } else {
-                    Text("图标不足，无法预览")
+                    Text("Not enough icons for preview")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -284,7 +284,7 @@ private struct ThemeCardView: View {
             }
 
             Button(action: onToggle) {
-                Text(selectionIndex == nil ? "选择" : "已选：\(selectionIndex! + 1)")
+                Text(selectionIndex == nil ? L("Select") : LF("Selected: %d", selectionIndex! + 1))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(selectionIndex == nil ? Color.secondary.opacity(0.2) : Color.accentColor)
@@ -293,7 +293,7 @@ private struct ThemeCardView: View {
             }
 
             Button(role: .destructive, action: onDelete) {
-                Text("移除")
+                Text("Remove")
                     .font(.caption)
             }
         }
@@ -355,7 +355,7 @@ struct IconOverridesView: View {
                 }
             }
         }
-        .navigationTitle("覆盖项")
+        .navigationTitle("Overrides")
         .searchable(text: $search)
         .onAppear {
             try? manager.refreshApps()
@@ -385,7 +385,7 @@ private struct OverrideSelectionView: View {
                     manager.removeOverride(for: app.bundleIdentifier)
                     dismiss()
                 } label: {
-                    Text("移除覆盖")
+                    Text("Remove Override")
                 }
             }
 
@@ -401,7 +401,7 @@ private struct OverrideSelectionView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                         VStack(alignment: .leading) {
                             Text(choice.theme.name)
-                            Text(choice.theme.name == manager.iconOverrides[app.bundleIdentifier] ? "当前覆盖" : "点按设置")
+                            Text(L(choice.theme.name == manager.iconOverrides[app.bundleIdentifier] ? "Current override" : "Tap to set"))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

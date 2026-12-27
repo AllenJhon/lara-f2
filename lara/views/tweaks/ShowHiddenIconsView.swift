@@ -19,39 +19,39 @@ struct ShowHiddenIconsView: View {
     var body: some View {
         List {
             Section(
-                header: HeaderLabel(text: "主屏幕", icon: "app.badge"),
-                footer: Text("灵感来自 Nugget 的“主屏幕显示隐藏图标”插件。将 SBIconVisibility 写入 GlobalPreferences，重建 SpringBoard 应用状态数据库后才可能生效。")
+                header: HeaderLabel(text: "Home Screen", icon: "app.badge"),
+                footer: Text("Inspired by Nugget's \"Show Hidden Icons on Home Screen\" tweak. Writes SBIconVisibility to GlobalPreferences. This may not take effect until SpringBoard's Application State DB is rebuilt.")
             ) {
-                Toggle("显示隐藏图标", isOn: Binding(
+                Toggle("Show Hidden Icons", isOn: Binding(
                     get: { isEnabled },
                     set: { setEnabled($0) }
                 ))
                 .disabled(isLoading || !canWrite)
 
                 HStack {
-                    Text("偏好设置")
+                    Text("Preference")
                     Spacer()
-                    Text(isEnabled ? "已启用" : "已禁用")
+                    Text(L(isEnabled ? "Enabled" : "Disabled"))
                         .foregroundColor(isEnabled ? .green : .secondary)
                         .monospaced()
                 }
             }
 
             Section(
-                header: HeaderLabel(text: "操作", icon: "wrench.and.screwdriver"),
-                footer: Text("刷新仅从 GlobalPreferences 重新加载当前 SBIconVisibility 值，不重建 SpringBoard 缓存。")
+                header: HeaderLabel(text: "Actions", icon: "wrench.and.screwdriver"),
+                footer: Text("Refresh only reloads the current SBIconVisibility value from GlobalPreferences. It does not rebuild SpringBoard caches.")
             ) {
                 Button {
                     loadState()
                 } label: {
                     if isLoading {
                         HStack {
-                            Text("正在刷新...")
+                            Text("Refreshing...")
                             Spacer()
                             ProgressView()
                         }
                     } else {
-                        Text("刷新偏好状态")
+                        Text("Refresh Preference State")
                     }
                 }
                 .disabled(isLoading || !canWrite)
@@ -60,7 +60,7 @@ struct ShowHiddenIconsView: View {
                     Button(role: .destructive) {
                         reset()
                     } label: {
-                        Text("移除偏好设置")
+                        Text("Remove Preference")
                     }
                     .disabled(isLoading || !canWrite)
 
@@ -68,8 +68,8 @@ struct ShowHiddenIconsView: View {
 
                     Button {
                         Alertinator.shared.alert(
-                            title: "移除偏好设置",
-                            body: "删除s the SBIconVisibility key from GlobalPreferences instead of writing false. This restores the default preference value. If SpringBoard has already cached the old state, you may still need to rebuild the Application State DB and reboot."
+                            title: "Remove Preference",
+                            body: "Deletes the SBIconVisibility key from GlobalPreferences instead of writing false. This restores the default preference value. If SpringBoard has already cached the old state, you may still need to rebuild the Application State DB and reboot."
                         )
                     } label: {
                         Image(systemName: "info.circle")
@@ -82,7 +82,7 @@ struct ShowHiddenIconsView: View {
                     Button(role: .destructive) {
                         confirmRebuildDB = true
                     } label: {
-                        Text("重建应用状态数据库")
+                        Text("Rebuild Application State DB")
                     }
                     .disabled(isLoading || !canWrite)
 
@@ -90,8 +90,8 @@ struct ShowHiddenIconsView: View {
 
                     Button {
                         Alertinator.shared.alert(
-                            title: "重建应用状态数据库",
-                            body: "清除 SpringBoard 的 applicationState.db、applicationState.db-wal 和 applicationState.db-shm 以便重建。应用后请重启。注销可能导致 SpringBoard 黑屏，部分小组件配置可能丢失。"
+                            title: "Rebuild Application State DB",
+                            body: "Clears SpringBoard's applicationState.db, applicationState.db-wal, and applicationState.db-shm so SpringBoard rebuilds them. Reboot after applying. Respring may leave SpringBoard on a black screen, and some widget configuration may be lost."
                         )
                     } label: {
                         Image(systemName: "info.circle")
@@ -101,22 +101,22 @@ struct ShowHiddenIconsView: View {
                 }
             }
         }
-        .navigationTitle("显示隐藏图标")
+        .navigationTitle("Show Hidden Icons")
         .onAppear {
             loadState()
         }
-        .alert("显示隐藏图标", isPresented: .constant(status != nil)) {
-            Button("确定") { status = nil }
+        .alert("Show Hidden Icons", isPresented: .constant(status != nil)) {
+            Button("OK") { status = nil }
         } message: {
-            Text(status ?? "")
+            Text(L(status ?? ""))
         }
-        .alert("重建应用状态数据库？", isPresented: $confirmRebuildDB) {
-            Button("取消", role: .cancel) {}
-            Button("重建", role: .destructive) {
+        .alert("Rebuild Application State DB?", isPresented: $confirmRebuildDB) {
+            Button("Cancel", role: .cancel) {}
+            Button("Rebuild", role: .destructive) {
                 rebuildApplicationStateDB()
             }
         } message: {
-            Text("这与 Nugget 的“重建 SpringBoard 应用状态数据库”选项相同。它会用空文件替换 SpringBoard 的 applicationState.db，以便 SpringBoard 重建该数据库。应用后应重启设备。注销重启可能使 SpringBoard 停留在黑屏。重建此数据库还可能重置部分应用/小组件状态，包括小组件配置。仅当你接受该风险时才继续。")
+            Text("This matches Nugget's \"Rebuild SpringBoard Application State DB\" option. It replaces SpringBoard's applicationState.db with an empty file so SpringBoard can rebuild it. You should reboot the device after applying. Respring may leave SpringBoard on a black screen. Rebuilding this DB can also reset some app/widget state, including widget configuration. Continue only if you accept that risk.")
         }
     }
 
@@ -126,7 +126,7 @@ struct ShowHiddenIconsView: View {
 
     private func loadState() {
         guard canWrite else {
-            status = "沙盒逃逸或 VFS 未就绪。"
+            status = "Sandbox escape or VFS is not ready."
             return
         }
 
@@ -143,7 +143,7 @@ struct ShowHiddenIconsView: View {
 
     private func setEnabled(_ enabled: Bool) {
         guard canWrite else {
-            status = "沙盒逃逸或 VFS 未就绪。"
+            status = "Sandbox escape or VFS is not ready."
             return
         }
 
@@ -159,8 +159,8 @@ struct ShowHiddenIconsView: View {
         if result.ok {
             isEnabled = enabled
             status = enabled
-                ? "SBIconVisibility 已启用。若无可见效果，可能需重建 SpringBoard 应用状态数据库后重启设备。"
-                : "SBIconVisibility 偏好已移除。若无可见效果，请重建 SpringBoard 应用状态数据库后重启设备。"
+                ? "SBIconVisibility enabled. If there is no visible effect, you may need to rebuild SpringBoard's Application State DB, then reboot the device."
+                : "SBIconVisibility preference removed. If there is no visible effect, rebuild SpringBoard's Application State DB, then reboot the device."
         } else {
             status = result.message
             loadState()
@@ -173,7 +173,7 @@ struct ShowHiddenIconsView: View {
 
     private func rebuildApplicationStateDB() {
         guard canWrite else {
-            status = "沙盒逃逸或 VFS 未就绪。"
+            status = "Sandbox escape or VFS is not ready."
             return
         }
 
@@ -195,7 +195,7 @@ struct ShowHiddenIconsView: View {
         }
 
         if failures.isEmpty {
-            status = "应用状态数据库已清除，请立即重启设备。不要只注销，可能导致 SpringBoard 黑屏。部分小组件配置可能丢失。"
+            status = "Application State DB cleared. Reboot the device now. Do not rely on respring; it may leave SpringBoard on a black screen. Some widget configuration may be lost."
         } else {
             status = failures.joined(separator: "\n")
         }

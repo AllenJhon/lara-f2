@@ -22,8 +22,8 @@ struct DarkBoardExploreView: View {
             }
             .padding()
         }
-        .navigationTitle("浏览")
-        .searchable(text: $searchTerm, prompt: "搜索主题或作者")
+        .navigationTitle("Explore")
+        .searchable(text: $searchTerm, prompt: "Search themes or authors")
         .refreshable {
             await gallery.loadThemes(forceRefresh: true)
             updateDisplayedThemes()
@@ -38,7 +38,7 @@ struct DarkBoardExploreView: View {
         .onChange(of: filter)         { _ in updateDisplayedThemes() }
         .onChange(of: gallery.themes) { _ in updateDisplayedThemes() }
         .alert(item: $alert) { a in
-            Alert(title: Text("主题库"), message: Text(a.message), dismissButton: .default(Text("确定")))
+            Alert(title: Text("Theme Gallery"), message: Text(L(a.message)), dismissButton: .default(Text("OK")))
         }
     }
 
@@ -54,14 +54,14 @@ struct DarkBoardExploreView: View {
                         filter = candidate
                     } label: {
                         if filter == candidate {
-                            Label(candidate.rawValue, systemImage: "checkmark")
+                            Label(L(candidate.rawValue), systemImage: "checkmark")
                         } else {
-                            Text(candidate.rawValue)
+                            Text(L(candidate.rawValue))
                         }
                     }
                 }
             } label: {
-                Label(filter.rawValue, systemImage: "line.3.horizontal.decrease.circle")
+                Label(L(filter.rawValue), systemImage: "line.3.horizontal.decrease.circle")
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                     .background(.thinMaterial)
@@ -79,12 +79,12 @@ struct DarkBoardExploreView: View {
     private var content: some View {
         if let loadError = gallery.loadError, gallery.themes.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
-                Text("无法加载 Cowabunga 主题库。")
+                Text("Could not load the Cowabunga gallery.")
                     .font(.headline)
-                Text(loadError)
+                Text(L(loadError))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                Button("重试") {
+                Button("Retry") {
                     Task {
                         await gallery.loadThemes(forceRefresh: true)
                         updateDisplayedThemes()
@@ -100,14 +100,14 @@ struct DarkBoardExploreView: View {
             VStack(spacing: 12) {
                 ProgressView()
                     .controlSize(.large)
-                Text("加载主题中…")
+                Text("Loading themes...")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity)
             .padding(.top, 80)
         } else if displayedThemes.isEmpty {
-            Text("没有符合搜索的主题。")
+            Text("No themes matched your search.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity)
@@ -119,7 +119,7 @@ struct DarkBoardExploreView: View {
                         Task {
                             do {
                                 try await gallery.downloadAndImport(theme)
-                                alert = DarkBoardExploreAlert(message: "已导入 \(theme.name)。")
+                                alert = DarkBoardExploreAlert(message: "Imported \(theme.name).")
                             } catch {
                                 alert = DarkBoardExploreAlert(message: error.localizedDescription)
                             }
@@ -171,7 +171,7 @@ private struct GalleryThemeCard: View {
                     }
                     Spacer()
                     if isImported {
-                        Text("已导入")
+                        Text("Imported")
                             .font(.caption.bold())
                             .foregroundStyle(.green)
                     }
@@ -192,7 +192,7 @@ private struct GalleryThemeCard: View {
                                   : "arrow.down.circle")
                         }
 
-                        Text(isImported ? "重新导入主题" : "导入主题")
+                        Text(L(isImported ? "Reimport Theme" : "Import Theme"))
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)

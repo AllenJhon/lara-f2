@@ -37,28 +37,28 @@ struct WhitelistView: View {
                         if patching {
                             HStack {
                                 ProgressView()
-                                Text("处理中...")
+                                Text("Working...")
                             }
                         } else {
-                            Text("刷新")
+                            Text("Refresh")
                         }
                     }
                     .disabled(!mgr.sbxready || patching)
 
-                    Button("修补（空 Plist）") {
+                    Button("Patch (Empty Plist)") {
                         patchall()
                     }
                     .disabled(!mgr.sbxready || patching)
                 } header: {
-                    Text("操作")
+                    Text("Actions")
                 } footer: {
-                    Text("用空 plist 覆盖 MobileIdentityData 黑名单文件。")
+                    Text("Overwrites MobileIdentityData blacklist files with an empty plist.")
                 }
 
                 ForEach(files) { f in
                     Section {
                         ScrollView {
-                            Text(contents[f.path] ?? "（未加载）")
+                            Text(contents[f.path] ?? L("(not loaded)"))
                                 .font(.system(size: 13, design: .monospaced))
                                 .textSelection(.enabled)
                         }
@@ -70,11 +70,11 @@ struct WhitelistView: View {
                     }
                 }
             }
-            .navigationTitle("白名单")
-            .alert("状态", isPresented: .constant(status != nil)) {
-                Button("确定") { status = nil }
+            .navigationTitle("Whitelist")
+            .alert("Status", isPresented: .constant(status != nil)) {
+                Button("OK") { status = nil }
             } message: {
-                Text(status ?? "")
+                Text(L(status ?? ""))
             }
             .onAppear {
                 if mgr.sbxready {
@@ -129,7 +129,7 @@ struct WhitelistView: View {
         }
 
         if failures.isEmpty {
-            status = "全部文件已修补！"
+            status = "Patched all files!"
         } else {
             status = "Failed to patch: \(failures.joined(separator: ", "))"
         }

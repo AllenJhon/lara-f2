@@ -154,7 +154,7 @@ struct entry: Identifiable {
 struct SystemColor: View {
     @ObservedObject var mgr: laramgr
     @State private var entries: [entry] = []
-    @State private var status = "未加载"
+    @State private var status = "Not loaded"
     @State private var ogdata: Data?
     @State private var parsedentries: [carcolorentry] = []
     
@@ -198,8 +198,8 @@ struct SystemColor: View {
                         }
                     }
                 } footer: {
-                    Text("[注销重启](https://roooot.dev/respring.html)以应用。 \n")
-                    + Text(status)
+                    Text("[Respring](https://roooot.dev/respring.html) to apply. \n")
+                    + Text(L(status))
                 }
                 
                 Section {
@@ -218,7 +218,7 @@ struct SystemColor: View {
                             Text("Yupa")
                                 .font(.headline)
                             
-                            Text("原版 [SystemColors 修补工具](https://yupa-tt.github.io/SystemColor/)。")
+                            Text("The original [SystemColors Patcher](https://yupa-tt.github.io/SystemColor/).")
                                 .font(.subheadline)
                                 .foregroundColor(Color.secondary)
                         }
@@ -232,7 +232,7 @@ struct SystemColor: View {
                         }
                     }
                 } header: {
-                    Text("致谢")
+                    Text("Credits")
                 }
             }
             .navigationTitle("SystemColors")
@@ -272,17 +272,17 @@ struct SystemColor: View {
                 )
             }
 
-            status = "已加载 \(entries.count) 种颜色"
+            status = LF("Loaded %d colors", entries.count)
 
         } catch {
-            status = "失败：\(error.localizedDescription)"
+            status = LF("Failed: %@", error.localizedDescription)
             print(error)
         }
     }
 
     func apply() {
         guard var original = ogdata else {
-            status = "无原始数据"
+            status = "No original data"
             return
         }
 
@@ -304,12 +304,12 @@ struct SystemColor: View {
         do {
             try original.write(to: URL(fileURLWithPath: tmp))
         } catch {
-            status = "Temp write failed: \(error.localizedDescription)"
+            status = LF("Temp write failed: %@", error.localizedDescription)
             return
         }
 
         let res = mgr.lara_overwritefile(target: syspath, source: tmp)
-        status = res.ok ? "已修补！" : "失败：\(res.message)"
+        status = res.ok ? L("Patched!") : LF("Failed: %@", res.message)
 
         try? FileManager.default.removeItem(atPath: tmp)
     }

@@ -18,7 +18,7 @@ private let passcodeThemeStorageRoot = URL(
 )
 
 private let passcodeBackupDir = passcodeThemeStorageRoot
-    .appendingPathComponent("原始文件", isDirectory: true)
+    .appendingPathComponent("Originals", isDirectory: true)
 
 struct PasscodeKey: Identifiable {
     let id: String
@@ -77,7 +77,7 @@ final class PasscodeThemeManager: ObservableObject {
         let fm = FileManager.default
         guard let enumerator = fm.enumerator(atPath: basePath) else {
             throw NSError(domain: "PasscodeTheme", code: 3,
-                          userInfo: [NSLocalizedDescriptionKey: "枚举缓存失败"])
+                          userInfo: [NSLocalizedDescriptionKey: "Failed to enumerate cache"])
         }
 
         var allTargets: [String] = []
@@ -176,21 +176,21 @@ struct PasscodeView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(header: Text("导入主题")) {
-                    NavigationLink("浏览") {
+                Section(header: Text("Import Theme")) {
+                    NavigationLink("Explore") {
                         PasscodeExploreView(mgr: mgr) { url in
                             importPassthmFile(url: url)
                         }
                     }
                     Button { showFilePicker = true } label: {
-                        Label("导入 .passthm / .zip 文件", systemImage: "square.and.arrow.down")
+                        Label("Import .passthm / .zip File", systemImage: "square.and.arrow.down")
                     }
                 }
                 Section {
                     if passcodeThemeManager.isApplying {
                         VStack(spacing: 10) {
                             ProgressView(value: passcodeThemeManager.progress, total: 1.0)
-                            Text(passcodeThemeManager.message)
+                            Text(L(passcodeThemeManager.message))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -211,28 +211,28 @@ struct PasscodeView: View {
                     }
                 }
                 
-                Section(header: Text("应用")) {
-                    Button("应用密码主题") {
+                Section(header: Text("Apply")) {
+                    Button("Apply Passcode Theme") {
                         applyTheme()
                     }
                     .disabled(selectedKeys.isEmpty || processing || passcodeThemeManager.isApplying)
                     if !statusMessage.isEmpty {
-                        Text(statusMessage)
-                            .foregroundColor(statusMessage.contains("错误") ? .red : .green)
+                        Text(L(statusMessage))
+                            .foregroundColor(statusMessage.contains("Error") ? .red : .green)
                             .font(.footnote)
                     }
                 }
                 
-                Section(header: Text("危险区")) {
-                    Button("清除全部键", role: .destructive) {
+                Section(header: Text("Danger Zone")) {
+                    Button("Clear All Keys", role: .destructive) {
                         selectedKeys.removeAll()
                     }
-                    Button("恢复原始图标", role: .destructive) { restoreTheme() }
+                    Button("Restore Original Icons", role: .destructive) { restoreTheme() }
                     .disabled(processing || passcodeThemeManager.isApplying)
                 }
             }
             .headerProminence(.increased)
-            .navigationTitle("密码主题")
+            .navigationTitle("Passcode Theme")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $showImagePicker) { keyId in
                 ImagePicker(imageData: $selectedKeys[keyId])
@@ -258,13 +258,13 @@ struct PasscodeView: View {
             guard let url = urls.first else { return }
             importPassthmFile(url: url)
         case .failure(let error):
-            statusMessage = "错误: \(error.localizedDescription)"
+            statusMessage = LF("Error: %@", error.localizedDescription)
         }
     }
     
     func importPassthmFile(url: URL) {
         processing = true
-        statusMessage = "导入主题中…"
+        statusMessage = "Importing theme..."
         
         DispatchQueue.global(qos: .userInitiated).async {
             let accessing = url.startAccessingSecurityScopedResource()
@@ -294,12 +294,12 @@ struct PasscodeView: View {
                         selectedKeys[keyId] = imageData
                     }
                     processing = false
-                    statusMessage = "已导入 \(extractedKeys.count) 个键"
+                    statusMessage = LF("Imported %d key(s)", extractedKeys.count)
                 }
             } catch {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "错误: \(error.localizedDescription)"
+                    statusMessage = LF("Error: %@", error.localizedDescription)
                 }
             }
         }
@@ -403,7 +403,7 @@ struct PasscodeView: View {
     
     func applyTheme() {
         guard mgr.sbxready else {
-            statusMessage = "错误: SBX not ready"
+            statusMessage = "Error: SBX not ready"
             return
         }
 
@@ -414,7 +414,7 @@ struct PasscodeView: View {
             guard let basePath = resolveTelephonyBasePath() else {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "错误: TelephonyUI cache not found"
+                    statusMessage = "Error: TelephonyUI cache not found"
                 }
                 return
             }
@@ -423,7 +423,7 @@ struct PasscodeView: View {
             guard let enumerator = fm.enumerator(atPath: basePath) else {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "错误: failed to enumerate cache"
+                    statusMessage = "Error: failed to enumerate cache"
                 }
                 return
             }
@@ -470,7 +470,7 @@ struct PasscodeView: View {
 
                     DispatchQueue.main.async {
                         passcodeThemeManager.progress = Double(index) / total
-                        passcodeThemeManager.message = "applying \(keyId)"
+                        passcodeThemeManager.message = LF("applying %@", keyId)
                     }
 
                     if matched.isEmpty {
@@ -497,11 +497,11 @@ struct PasscodeView: View {
                 passcodeThemeManager.progress = 1.0
 
                 if failCount == 0 {
-                    passcodeThemeManager.message = "完成"
-                    statusMessage = "applied \(successCount) file(s)"
+                    passcodeThemeManager.message = "Done"
+                    statusMessage = LF("applied %d file(s)", successCount)
                 } else {
-                    passcodeThemeManager.message = "完成，但有错误"
-                    statusMessage = "applied \(successCount), failed \(failCount)\n\n\(errors.joined(separator: "\n"))"
+                    passcodeThemeManager.message = L("Completed with errors")
+                    statusMessage = LF("applied %d, failed %d", successCount, failCount) + "\n\n" + errors.joined(separator: "\n")
                 }
             }
         }
@@ -530,7 +530,7 @@ struct PasscodeView: View {
     
     func restoreTheme() {
         guard mgr.sbxready else {
-            statusMessage = "错误: SBX not ready"
+            statusMessage = "Error: SBX not ready"
             return
         }
         processing = true
@@ -540,7 +540,7 @@ struct PasscodeView: View {
             guard let basePath = resolveTelephonyBasePath() else {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "错误: TelephonyUI cache not found"
+                    statusMessage = "Error: TelephonyUI cache not found"
                 }
                 return
             }
@@ -551,12 +551,12 @@ struct PasscodeView: View {
                 }
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "原始文件已恢复"
+                    statusMessage = "Originals restored"
                 }
             } catch {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "错误: \(error.localizedDescription)"
+                    statusMessage = LF("Error: %@", error.localizedDescription)
                 }
             }
         }

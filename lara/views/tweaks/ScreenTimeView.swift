@@ -16,26 +16,26 @@ struct ScreenTimeView: View {
 
     var body: some View {
         List {
-            Section(header: HeaderLabel(text: "状态", icon: "hourglass")) {
+            Section(header: HeaderLabel(text: "Status", icon: "hourglass")) {
                 HStack {
-                    Text("屏幕使用时间")
+                    Text("Screen Time")
                     Spacer()
-                    Text(screenTimeDisabled ? "已禁用" : "已启用")
+                    Text(L(screenTimeDisabled ? "Disabled" : "Enabled"))
                         .foregroundColor(screenTimeDisabled ? .red : .green)
                         .monospaced()
                 }
                 HStack {
-                    Text("偏好设置备份")
+                    Text("Preferences backup")
                     Spacer()
-                    Text(backupExists ? "已找到" : "未找到")
+                    Text(L(backupExists ? "Found" : "Not found"))
                         .foregroundColor(backupExists ? .green : .secondary)
                         .monospaced()
                 }
             }
 
             Section(
-                header: HeaderLabel(text: "守护进程", icon: "gearshape.2"),
-                footer: Text("选择要禁用的守护进程。完全禁用屏幕使用时间至少需 ScreenTimeAgent 和 UsageTrackingAgent。")
+                header: HeaderLabel(text: "Daemons", icon: "gearshape.2"),
+                footer: Text("Select which daemons to disable. ScreenTimeAgent and UsageTrackingAgent are the minimum required to fully disable Screen Time.")
             ) {
                 Toggle("ScreenTimeAgent", isOn: $killScreenTimeAgent)
                     .disabled(isWorking || screenTimeDisabled)
@@ -48,20 +48,20 @@ struct ScreenTimeView: View {
             }
 
             Section(
-                header: HeaderLabel(text: "操作", icon: "wrench.and.screwdriver"),
-                footer: Text("终止所选守护进程、移除屏幕使用时间偏好，并在 launchd 的 disabled.plist 中标记禁用。重启后生效。")
+                header: HeaderLabel(text: "Actions", icon: "wrench.and.screwdriver"),
+                footer: Text("Kills selected daemons, removes Screen Time preferences, and marks them as disabled in launchd's disabled.plist. A reboot is required for changes to take effect.")
             ) {
                 Button {
                     applyDisable()
                 } label: {
                     if isWorking && !screenTimeDisabled {
                         HStack {
-                            Text("禁用中…")
+                            Text("Disabling…")
                             Spacer()
                             ProgressView()
                         }
                     } else {
-                        Text("禁用屏幕使用时间")
+                        Text("Disable Screen Time")
                     }
                 }
                 .disabled(isWorking || screenTimeDisabled)
@@ -71,27 +71,27 @@ struct ScreenTimeView: View {
                 } label: {
                     if isWorking && screenTimeDisabled {
                         HStack {
-                            Text("启用中…")
+                            Text("Enabling…")
                             Spacer()
                             ProgressView()
                         }
                     } else {
-                        Text("启用屏幕使用时间")
+                        Text("Enable Screen Time")
                     }
                 }
                 .disabled(isWorking || !screenTimeDisabled)
             }
         }
-        .navigationTitle("屏幕使用时间")
+        .navigationTitle("Screen Time")
         .onAppear {
             if !screenTimeDisabled {
                 syncStateFromPlist()
             }
         }
-        .alert("结果", isPresented: .constant(lastResult != nil)) {
-            Button("确定") { lastResult = nil }
+        .alert("Result", isPresented: .constant(lastResult != nil)) {
+            Button("OK") { lastResult = nil }
         } message: {
-            Text(lastResult ?? "")
+            Text(L(lastResult ?? ""))
         }
     }
 
@@ -127,9 +127,9 @@ struct ScreenTimeView: View {
                 isWorking = false
                 if ok {
                     screenTimeDisabled = true
-                    lastResult = "屏幕使用时间已禁用，重启后生效。"
+                    lastResult = "Screen Time disabled. Reboot to apply."
                 } else {
-                    lastResult = "操作失败，详情见日志。"
+                    lastResult = "Operation failed. Check logs for details."
                 }
             }
         }
@@ -143,9 +143,9 @@ struct ScreenTimeView: View {
                 isWorking = false
                 if ok {
                     screenTimeDisabled = false
-                    lastResult = "屏幕使用时间已启用，重启后生效。"
+                    lastResult = "Screen Time enabled. Reboot to apply."
                 } else {
-                    lastResult = "操作失败，详情见日志。"
+                    lastResult = "Operation failed. Check logs for details."
                 }
             }
         }

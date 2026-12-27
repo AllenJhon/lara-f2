@@ -45,20 +45,20 @@ struct ToolsView: View {
         List {
             if !mgr.dsready {
                 Section {
-                    Text("内核读写尚未就绪。请先运行漏洞利用程序。")
+                    Text("Kernel R/W is not ready. Run the exploit first.")
                         .foregroundColor(.secondary)
                 } header: {
-                    Text("状态")
+                    Text("Status")
                 }
             }
 
             Section {
                 HStack {
-                    Text("ASLR：")
+                    Text("ASLR:")
                     
                     Spacer()
                     
-                    Text(isaslr ? "已启用" : "已禁用")
+                    Text(L(isaslr ? "enabled" : "disabled"))
                         .foregroundColor(isaslr ? Color.red : Color.green)
                         .monospaced()
                     
@@ -73,21 +73,21 @@ struct ToolsView: View {
                     toggleaslr()
                     isaslr = aslrstate
                 } label: {
-                    Text("切换 ASLR")
+                    Text("Toggle ASLR")
                 }
             } header: {
                 Text("ASLR")
             } footer: {
-                Text("地址空间布局随机化，对你大概没用。")
+                Text("Address Space Layout Randomization. Probably not useful for you.")
             }
             
             Section {
-                Button("注销") {
+                Button("Respring") {
                     mgr.respring()
                 }
                 
                 HStack {
-                    Text("ourproc：")
+                    Text("ourproc: ")
                     Spacer()
                     Text(mgr.dsready ? String(format: "0x%llx", ds_get_our_proc()) : "N/A")
                         .foregroundColor(.secondary)
@@ -95,7 +95,7 @@ struct ToolsView: View {
                 }
                 
                 HStack {
-                    Text("ourtask：")
+                    Text("ourtask: ")
                     Spacer()
                     Text(mgr.dsready ? String(format: "0x%llx", ds_get_our_task()) : "N/A")
                         .foregroundColor(.secondary)
@@ -103,7 +103,7 @@ struct ToolsView: View {
                 }
                 
                 HStack {
-                    Text("UID：")
+                    Text("UID:")
 
                     Spacer()
 
@@ -120,7 +120,7 @@ struct ToolsView: View {
                 }
 
                 HStack {
-                    Text("PID：")
+                    Text("PID:")
                     Spacer()
 
                     Text("\(pid)")
@@ -135,14 +135,14 @@ struct ToolsView: View {
                     }
                 }
             } header: {
-                Text("进程")
+                Text("Process")
             }
 
             Section {
                 HStack {
-                    Text("进程：")
+                    Text("Process: ")
                     Spacer()
-                    TextField("如 SpringBoard", text: $crashname)
+                    TextField("e.g. SpringBoard", text: $crashname)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .foregroundColor(.secondary)
@@ -150,39 +150,39 @@ struct ToolsView: View {
                         .fixedSize(horizontal: true, vertical: false)
                 }
 
-                Button("崩溃") {
+                Button("Crash") {
                     crashname.withCString { cstr in
                         _ = crashproc(cstr)
                     }
                 }
                 .disabled(crashname.isEmpty)
             } header: {
-                Text("崩溃工具")
+                Text("Crasher")
             } footer: {
-                Text("使所选进程崩溃")
+                Text("Crashes the selected process")
             }
 
             Section {
                 Button {
                     if mgr.PPHelper() {
-                        status = "成功。打开 Pocket Poster 应用，进入设置点检测。"
+                        status = "Succeeded. Open the Pocket Poster app, open settings and tap Detect."
                     } else {
-                        status = "失败，请查看日志。"
+                        status = "Failed. Check logs."
                     }
                 } label: {
-                    Text("Pocket Poster 助手")
+                    Text("Pocket Poster Helper")
                 }
                 .disabled(!mgr.sbxready)
             } header: {
                 Text("Pocket Poster")
             } footer: {
-                Text("无需电脑即可获取 Pocket Poster 所需哈希。")
+                Text("Get the needed hashes for Pocket Poster without the need of a PC.")
             }
             
             Section {
                 HStack {
                     if showtoken {
-                        Text(mgr.sbxready ? "tkn" : "无已保存令牌。")
+                        Text(L(mgr.sbxready ? "tkn" : "No Saved Token."))
                             .foregroundColor(.secondary)
                             .monospaced()
                     } else {
@@ -193,7 +193,7 @@ struct ToolsView: View {
                                 .lineLimit(1)
                                 .truncationMode(.middle)
                         } else {
-                            Text("无已保存令牌。")
+                            Text("No Saved Token.")
                                 .foregroundColor(.secondary)
                         }
                     }
@@ -212,25 +212,25 @@ struct ToolsView: View {
                         Button {
                             UIPasteboard.general.string = token
                         } label: {
-                            Label("复制", systemImage: "doc.on.doc")
+                            Label("Copy", systemImage: "doc.on.doc")
                         }
                     }
                 }
 
                 HStack {
-                    Text("类：")
+                    Text("Class:")
                     Spacer()
 
                     Picker(" ", selection: $issueclass) {
                         ForEach(tokenclass.allCases) { tokenClass in
-                            Text(tokenClass.label).tag(tokenClass)
+                            Text(L(tokenClass.label)).tag(tokenClass)
                         }
                     }
                     .pickerStyle(.menu)
                 }
 
                 HStack {
-                    Text("路径：")
+                    Text("Path:")
                     Spacer()
                     
                     TextField("/", text: $issuepath)
@@ -246,18 +246,18 @@ struct ToolsView: View {
                 Button {
                     token = mgr.sbxissuetoken(extClass: issueclass.rawValue, path: issuepath) ?? ""
                 } label: {
-                    Text("签发令牌")
+                    Text("Issue Token")
                 }
                 .disabled(!mgr.sbxready)
             } header: {
-                Text("沙盒")
+                Text("Sandbox")
             }
         }
-        .navigationTitle("工具")
-        .alert("状态", isPresented: .constant(status != nil)) {
-                Button("确定") { status = nil }
+        .navigationTitle("Tools")
+        .alert("Status", isPresented: .constant(status != nil)) {
+                Button("OK") { status = nil }
             } message: {
-                Text(status ?? "")
+                Text(L(status ?? ""))
             }
         .onAppear {
             if mgr.dsready {

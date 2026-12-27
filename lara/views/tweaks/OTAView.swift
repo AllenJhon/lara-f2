@@ -8,31 +8,31 @@ struct OTAView: View {
 
     var body: some View {
         List {
-            Section(header: HeaderLabel(text: "状态", icon: "antenna.radiowaves.left.and.right")) {
+            Section(header: HeaderLabel(text: "Status", icon: "antenna.radiowaves.left.and.right")) {
                 HStack {
-                    Text("OTA 更新")
+                    Text("OTA Updates")
                     Spacer()
-                    Text(otaDisabled ? "已禁用" : "已启用")
+                    Text(L(otaDisabled ? "Disabled" : "Enabled"))
                         .foregroundColor(otaDisabled ? .red : .green)
                         .monospaced()
                 }
             }
 
             Section(
-                header: HeaderLabel(text: "操作", icon: "wrench.and.screwdriver"),
-                footer: Text("通过 RemoteCall 修改 launchd 的 disabled.plist，阻止 OTA 更新守护进程运行。重启后生效。")
+                header: HeaderLabel(text: "Actions", icon: "wrench.and.screwdriver"),
+                footer: Text("Modifies launchd's disabled.plist via RemoteCall to prevent OTA update daemons from running. A reboot is required for changes to take effect.")
             ) {
                 Button {
                     apply(disabled: true)
                 } label: {
                     if isWorking && !otaDisabled {
                         HStack {
-                            Text("禁用中…")
+                            Text("Disabling…")
                             Spacer()
                             ProgressView()
                         }
                     } else {
-                        Text("禁用 OTA 更新")
+                        Text("Disable OTA Updates")
                     }
                 }
                 .disabled(isWorking || otaDisabled)
@@ -42,27 +42,27 @@ struct OTAView: View {
                 } label: {
                     if isWorking && otaDisabled {
                         HStack {
-                            Text("启用中…")
+                            Text("Enabling…")
                             Spacer()
                             ProgressView()
                         }
                     } else {
-                        Text("启用 OTA 更新")
+                        Text("Enable OTA Updates")
                     }
                 }
                 .disabled(isWorking || !otaDisabled)
             }
         }
-        .navigationTitle("OTA 更新")
+        .navigationTitle("OTA Updates")
         .onAppear {
             if !otaDisabled {
                 syncStateFromPlist()
             }
         }
-        .alert("结果", isPresented: .constant(lastResult != nil)) {
-            Button("确定") { lastResult = nil }
+        .alert("Result", isPresented: .constant(lastResult != nil)) {
+            Button("OK") { lastResult = nil }
         } message: {
-            Text(lastResult ?? "")
+            Text(L(lastResult ?? ""))
         }
     }
 
@@ -97,10 +97,10 @@ struct OTAView: View {
                 if ok {
                     otaDisabled = disabled
                     lastResult = disabled
-                        ? "OTA 更新已禁用，重启后生效。"
-                        : "OTA 更新已启用，重启后生效。"
+                        ? "OTA updates disabled. Reboot to apply."
+                        : "OTA updates enabled. Reboot to apply."
                 } else {
-                    lastResult = "操作失败，详情见日志。"
+                    lastResult = "Operation failed. Check logs for details."
                 }
             }
         }

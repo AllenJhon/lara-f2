@@ -21,7 +21,7 @@ private func loadMutablePropertyListDictionary(from url: URL) throws -> NSMutabl
         format: &format
     )
     guard let dict = plist as? NSMutableDictionary else {
-        throw "属性列表根节点不是字典。"
+        throw "Property list root is not a dictionary."
     }
     return dict
 }
@@ -125,14 +125,14 @@ final class laramgr: ObservableObject {
             let why = dsrunning ? "exploit already running" : "lifecycle teardown in progress"
             print("[run] blocked: \(why)")
             fflush(stdout)
-            dsstatus = dsrunning ? "Exploit already running" : "Lifecycle teardown in progress — tap Run again"
+            dsstatus = dsrunning ? L("Exploit already running") : L("Lifecycle teardown in progress — tap Run again")
             completion?(false)
             return
         }
         guard lara_profile_ready() else {
             dsattempted = true
             dsfailed = true
-            dsstatus = "Unsupported device or iOS build: no signed profile available"
+            dsstatus = L("Unsupported device or iOS build: no signed profile available")
             print("[run] blocked: no signed profile for this device/build")
             fflush(stdout)
             logmsg("(offs) no signed profile for this device/build; exploit disabled gracefully")
@@ -144,7 +144,7 @@ final class laramgr: ObservableObject {
         dsfailed = false
         dsattempted = true
         dsprogress = 0.0
-        dsstatus = "Starting exploit"
+        dsstatus = L("Starting exploit")
         log = ""
         print("[run] starting exploit")
         fflush(stdout)
@@ -169,7 +169,7 @@ final class laramgr: ObservableObject {
             guard let statusCStr else { return }
             let status = String(cString: statusCStr)
             DispatchQueue.main.async {
-                laramgr.shared.dsstatus = status
+                laramgr.shared.dsstatus = localizedStatus(status)
             }
         }
         
@@ -196,7 +196,7 @@ final class laramgr: ObservableObject {
                 } else {
                     self.dsfailed = true
                     if self.dsstatus.isEmpty {
-                        self.dsstatus = "Exploit failed (code \(result))"
+                        self.dsstatus = LF("Exploit failed (code %d)", result)
                     }
                     print("[run] exploit failed result=\(result) status=\(self.dsstatus)")
                     fflush(stdout)
@@ -225,7 +225,7 @@ final class laramgr: ObservableObject {
     func cancelRun() {
         guard dsrunning else { return }
         ds_request_cancel()
-        dsstatus = "取消ling..."
+        dsstatus = L("Cancelling...")
         print("[run] cancel requested")
         fflush(stdout)
         logmsg("(ds) cancel requested")
@@ -816,7 +816,7 @@ final class laramgr: ObservableObject {
                 return false
             }
         } catch {
-            logmsg("错误 with Pocket Poster Helper: \(error.localizedDescription)")
+            logmsg("Error with Pocket Poster Helper: \(error.localizedDescription)")
             return false
         }
     }
@@ -856,7 +856,7 @@ final class laramgr: ObservableObject {
 
             }
         } catch {
-            logmsg("错误 getting app list: \(error.localizedDescription)")
+            logmsg("Error getting app list: \(error.localizedDescription)")
             return nil
         }
         return appList
@@ -1044,7 +1044,7 @@ final class laramgr: ObservableObject {
             return
         }
         // libkrw port: requires RemoteCall to launchd (disabled).
-        rcLastError = "stash KRW disabled in data-only libkrw port (RemoteCall unsupported)"
+        rcLastError = L("stash KRW disabled in data-only libkrw port (RemoteCall unsupported)")
         logmsg("(libkrw) stash KRW disabled (RemoteCall unsupported)")
         completion?(false)
     }

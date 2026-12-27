@@ -36,15 +36,15 @@ struct JitView: View {
             List {
                 if !mgr.sbxready {
                     Section {
-                        Text("沙盒逃逸未就绪，请先运行沙盒逃逸。")
+                        Text("Sandbox escape not ready. Run the sandbox escape first.")
                             .foregroundColor(.secondary)
                     } header: {
-                        Text("状态")
+                        Text("Status")
                     }
                 }
 
                 HStack {
-                    TextField("搜索", text: $query)
+                    TextField("Search", text: $query)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
 
@@ -58,7 +58,7 @@ struct JitView: View {
 
                 Section {
                     if filteredprocs.isEmpty {
-                        Text(query.isEmpty ? "未找到应用。" : "无匹配项。")
+                        Text(L(query.isEmpty ? "No apps found." : "No matches."))
                             .foregroundColor(.secondary)
                     } else {
                         ForEach(filteredprocs) { proc in
@@ -91,7 +91,7 @@ struct JitView: View {
                                     if enablingbid == proc.bundle {
                                         ProgressView()
                                     } else {
-                                        Text("启用")
+                                        Text("Enable")
                                     }
                                 }
                                 .disabled(enablingbid != nil || !mgr.dsready)
@@ -99,7 +99,7 @@ struct JitView: View {
                         }
                     }
                 } footer: {
-                    Text("仅适用于带 `get-task-allow` 权限的应用。")
+                    Text("Only works on apps with the `get-task-allow` entitlement.")
                 }
             }
             .navigationTitle("LaraJIT")

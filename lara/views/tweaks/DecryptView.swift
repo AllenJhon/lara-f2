@@ -43,13 +43,13 @@ struct DecryptView: View {
             List {
                 if !mgr.sbxready {
                     Section {
-                        Text("沙盒逃逸未就绪，请先运行沙盒逃逸。")
+                        Text("Sandbox escape not ready. Run the sandbox escape first.")
                             .foregroundColor(.secondary)
-                    } header: { Text("状态") }
+                    } header: { Text("Status") }
                 }
 
                 HStack {
-                    TextField("搜索", text: $query)
+                    TextField("Search", text: $query)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     Button(action: loadApps) {
@@ -60,13 +60,13 @@ struct DecryptView: View {
 
                 if let error = errormsg {
                     Section {
-                        PlainAlert(title: "错误", icon: "exclamationmark.triangle", text: error, color: .red)
+                        PlainAlert(title: "Error", icon: "exclamationmark.triangle", text: error, color: .red)
                     }
                 }
 
                 Section {
                     if filteredapps.isEmpty {
-                        Text(query.isEmpty ? "加载中…" : "无匹配项。")
+                        Text(L(query.isEmpty ? "Loading..." : "No matches."))
                             .foregroundColor(.secondary)
                     } else {
                         ForEach(filteredapps) { app in
@@ -76,10 +76,10 @@ struct DecryptView: View {
                         }
                     }
                 } header: {
-                    HeaderLabel(text: "已安装应用", icon: "app.badge")
+                    HeaderLabel(text: "Installed Apps", icon: "app.badge")
                 }
             }
-            .navigationTitle("应用解密")
+            .navigationTitle("App Decrypt")
         }
         .onAppear {
             set_log_callback { msg in
@@ -98,7 +98,7 @@ struct DecryptView: View {
                 if pid > 0 {
                     doDecrypt(app, pid: pid)
                 } else {
-                    errormsg = "应用未运行，请重试。"
+                    errormsg = "App is not running, try again."
                     decryptingbid = nil
                 }
             }
@@ -170,7 +170,7 @@ struct DecryptView: View {
     func startDecrypt(_ app: DecryptApp) {
         guard decryptingbid == nil && pendingdecrypt == nil else { return }
         guard mgr.dsready else { errormsg = "Kernel R/W not ready, run the exploit first."; return }
-        guard mgr.sbxready else { errormsg = "尚未沙盒逃逸。"; return }
+        guard mgr.sbxready else { errormsg = "Sandbox not escaped."; return }
 
         let appurl = URL(fileURLWithPath: app.bundlePath)
         var total: Int64 = 0
@@ -183,9 +183,9 @@ struct DecryptView: View {
         }
         if total > 200 * 1024 * 1024 {
             Alertinator.shared.alert(
-                title: "大型应用",
-                body: "此应用超过 200 MB，解密可能需要较长时间。",
-                actionLabel: "继续",
+                title: "Large App",
+                body: "This app is over 200 MB, decryption may take a while.",
+                actionLabel: "Continue",
                 action: { self.runDecrypt(app) }
             )
             return
@@ -213,7 +213,7 @@ struct DecryptView: View {
                 UIApplication.shared.endBackgroundTask(bgTask)
                 pendingdecrypt = nil
                 decryptingbid = nil
-                errormsg = "无法启动应用，请手动打开。"
+                errormsg = "Could not launch app. Open it manually."
                 return
             }
 
@@ -231,7 +231,7 @@ struct DecryptView: View {
                     } else {
                         DispatchQueue.main.async {
                             self.decryptingbid = nil
-                            self.errormsg = "启动后未找到进程，请手动操作。"
+                            self.errormsg = "Process not found after launch. Try manually."
                         }
                     }
                 }
@@ -266,7 +266,7 @@ struct DecryptView: View {
             guard let enumerator = fm.enumerator(atPath: app.bundlePath) else {
                 DispatchQueue.main.async {
                     decryptingbid = nil
-                    errormsg = "枚举包以复制失败"
+                    errormsg = "Failed to enumerate bundle for copy"
                     laramgr.shared.logmsg("(decrypt) cannot enumerate \(app.bundlePath)")
                 }
                 return
@@ -289,7 +289,7 @@ struct DecryptView: View {
             guard mainRet == 0 else {
                 DispatchQueue.main.async {
                     decryptingbid = nil
-                    errormsg = "解密主二进制失败"
+                    errormsg = "Failed to decrypt main binary"
                     laramgr.shared.logmsg("(decrypt) main binary decrypt failed")
                 }
                 return
@@ -318,7 +318,7 @@ struct DecryptView: View {
             } catch {
                 DispatchQueue.main.async {
                     decryptingbid = nil
-                    errormsg = "移动应用包失败：\(error.localizedDescription)"
+                    errormsg = "Failed to move app bundle: \(error.localizedDescription)"
                     laramgr.shared.logmsg("(decrypt) move failed: \(error.localizedDescription)")
                 }
                 return
@@ -332,7 +332,7 @@ struct DecryptView: View {
             } catch {
                 DispatchQueue.main.async {
                     decryptingbid = nil
-                    errormsg = "创建 IPA 失败：\(error.localizedDescription)"
+                    errormsg = "Failed to create ipa: \(error.localizedDescription)"
                     laramgr.shared.logmsg("(decrypt) zip failed: \(error.localizedDescription)")
                 }
                 return
@@ -374,11 +374,11 @@ struct AppRow: View {
                 HStack(spacing: 4) {
                     switch app.isEncrypted {
                     case .encrypted:
-                        Text("已加密").font(.caption2).foregroundStyle(.orange)
+                        Text("Encrypted").font(.caption2).foregroundStyle(.orange)
                     case .unencrypted:
-                        Text("未加密").font(.caption2).foregroundStyle(.green)
+                        Text("Unencrypted").font(.caption2).foregroundStyle(.green)
                     case .unknown:
-                        Text("不符合条件").font(.caption2).foregroundStyle(.gray)
+                        Text("Not eligible").font(.caption2).foregroundStyle(.gray)
                     }
                 }
             }
@@ -389,13 +389,13 @@ struct AppRow: View {
             case .encrypted:
                 Button(action: ondecrypt) {
                     if isdecrypting { ProgressView() }
-                    else { Text("解密") }
+                    else { Text("Decrypt") }
                 }
                 .disabled(isdecrypting)
             case .unknown:
                 Button(action: ondecrypt) {
                     if isdecrypting { ProgressView() }
-                    else { Text("解密") }
+                    else { Text("Decrypt") }
                 }
                 .disabled(true)
             case .unencrypted:
