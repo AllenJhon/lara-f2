@@ -32,7 +32,7 @@ public class Alertinator {
                 action()
             })
             if showCancel {
-                alertController?.addAction(.init(title: "Cancel", style: .cancel))
+                alertController?.addAction(.init(title: "取消", style: .cancel))
             }
             alertController?.view.tintColor = UIColor(named: "AccentColor")
             self.present(alertController!)
@@ -46,7 +46,7 @@ public class Alertinator {
                 field.placeholder = placeholder
             }
             if showCancel {
-                alertController?.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
+                alertController?.addAction(UIAlertAction(title: "取消", style: .cancel) { _ in
                     Task {
                         await completion(nil)
                     }

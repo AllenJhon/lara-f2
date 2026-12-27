@@ -60,7 +60,7 @@ struct DecryptView: View {
 
                 if let error = errormsg {
                     Section {
-                        PlainAlert(title: "Error", icon: "exclamationmark.triangle", text: error, color: .red)
+                        PlainAlert(title: "错误", icon: "exclamationmark.triangle", text: error, color: .red)
                     }
                 }
 

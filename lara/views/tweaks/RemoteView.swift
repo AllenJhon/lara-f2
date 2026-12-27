@@ -184,7 +184,7 @@ struct RemoteView: View {
                 Picker("Performance HUD", selection: $performanceHUD) {
                     Text("Off").tag(-1)
                     Text("Basic").tag(0)
-                    Text("Backdrops").tag(1)
+                    Text("返回drops").tag(1)
                     Text("Particles").tag(2)
                     Text("Full").tag(3)
                     Text("Power").tag(5)
@@ -286,7 +286,7 @@ struct RemoteView: View {
                                 ProgressView(value: (mgr.eu1progress + mgr.eu2progress)/2)
                                     .progressViewStyle(.circular)
                                     .frame(width: 18, height: 18)
-                                Text("Running...")
+                                Text("运行中…")
                                 Spacer()
                                 Text("\(Int((mgr.eu1progress + mgr.eu2progress)/2 * 100))%")
                             } else {

@@ -201,7 +201,7 @@ struct santanderdirview: View {
                             Button(role: .destructive) {
                                 delitem = entry
                             } label: {
-                                Label("Delete", systemImage: "trash")
+                                Label("删除", systemImage: "trash")
                             }
                         }
                     }
@@ -333,18 +333,18 @@ struct santanderdirview: View {
         .alert(item: $msg) { msg in
             Alert(title: Text(msg.title), message: Text(msg.text), dismissButton: .default(Text("OK")))
         }
-        .alert("Delete", isPresented: Binding(get: { delitem != nil }, set: { if !$0 { delitem = nil } })) {
-            Button("Cancel", role: .cancel) {
+        .alert("删除", isPresented: Binding(get: { delitem != nil }, set: { if !$0 { delitem = nil } })) {
+            Button("取消", role: .cancel) {
                 delitem = nil
             }
-            Button("Delete", role: .destructive) {
+            Button("删除", role: .destructive) {
                 if let entry = delitem {
                     delete(entry)
                 }
                 delitem = nil
             }
         } message: {
-            Text("Delete \(delitem?.name ?? "item")?")
+            Text("删除 \(delitem?.name ?? "item")?")
         }
         .sheet(item: $infoitem) { entry in
             infosheetcontent(entry: entry)
@@ -373,7 +373,7 @@ struct santanderdirview: View {
                 msg = santandermsg(title: "Chown", text: ok ? "Operation completed." : "Operation failed.")
             }
         }
-        .alert("File Manager Info", isPresented: $showvfsinfo) {
+        .alert("文件管理器 Info", isPresented: $showvfsinfo) {
             Button("OK", role: .cancel) {}
         } message: {
             Text("This browser is powered by vfs namecache lookups, not full directory enumeration. Some folders may appear empty unless entries are already cached. Symlinks may also be shown as files even when their targets are directories.")
@@ -598,7 +598,7 @@ struct santanderdirview: View {
 
     private func delete(_ entry: santanderitem) {
         guard readsbx else {
-            msg = santandermsg(title: "Delete Unavailable", text: "Delete is only supported in SBX mode.")
+            msg = santandermsg(title: "删除 Unavailable", text: "删除 is only supported in SBX mode.")
             return
         }
 
@@ -606,7 +606,7 @@ struct santanderdirview: View {
             try santanderfs.removeItemClearingImmutable(atPath: entry.path)
             model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            msg = santandermsg(title: "Delete Failed", text: error.localizedDescription)
+            msg = santandermsg(title: "删除 Failed", text: error.localizedDescription)
         }
     }
 

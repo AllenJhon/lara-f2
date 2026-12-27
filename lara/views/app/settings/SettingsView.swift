@@ -97,12 +97,12 @@ struct SettingsView: View {
                         } label: {
                             if dlingkcache {
                                 HStack {
-                                    Text("Fetching Kernelcache...")
+                                    Text("正在获取内核缓存…")
                                     Spacer()
                                     ProgressView()
                                 }
                             } else {
-                                Text("Fetch Kernelcache")
+                                Text("获取内核缓存")
                             }
                         }
                         .disabled(dlingkcache || !mgr.dsready)
@@ -132,7 +132,7 @@ struct SettingsView: View {
                     HeaderLabel(text: "Kernelcache", icon: "cpu")
                 } footer: {
                     if (!mgr.hasOffsets && (!mgr.dsready || (!mgr.vfsready && !mgr.sbxready))) {
-                        Text("NOTE: You will have to click \"Run Exploit\" before you can fetch kernelcache.\n\nDeleting and refetching kernelcache may fix some issues. Try doing this before opening a GitHub issue or asking for support in our [Discord](https://discord.gg/gw8PcRF3Jr) server.")
+                        Text("NOTE: You will have to click \"运行漏洞利用\" before you can fetch kernelcache.\n\nDeleting and refetching kernelcache may fix some issues. Try doing this before opening a GitHub issue or asking for support in our [Discord](https://discord.gg/gw8PcRF3Jr) server.")
                     } else {
                         Text("Deleting and refetching kernelcache may fix some issues. Try doing this before opening a GitHub issue or asking for support in our [Discord](https://discord.gg/gw8PcRF3Jr) server.")
                     }
@@ -192,7 +192,7 @@ struct SettingsView: View {
                     .pickerStyle(.menu)
                 }
                 
-                Section(header: HeaderLabel(text: "File Manager", icon: "folder"), footer: Text("Display Mode lets you change the way app folders get displayed in the file manager.")) {
+                Section(header: HeaderLabel(text: "文件管理器", icon: "folder"), footer: Text("Display Mode lets you change the way app folders get displayed in the file manager.")) {
                     Picker("Display Mode", selection: $selectedFMAppsDisplayMode) {
                         ForEach(fmAppsDisplayMode.allCases, id: \.self) { mode in
                             Text(mode.rawValue).tag(mode)
@@ -216,7 +216,7 @@ struct SettingsView: View {
                         }
                     if isIOS16() {
                         Toggle("Keep SpringBoard RemoteCall alive in background", isOn: $keepSpringBoardRemoteCallAliveIOS16)
-                        Text("Warning: If Lara exits while RemoteCall is active, SpringBoard may respring.")
+                        Text("警告: If Lara exits while RemoteCall is active, SpringBoard may respring.")
                             .font(.footnote.weight(.semibold))
                             .foregroundColor(.red)
 
@@ -241,12 +241,12 @@ struct SettingsView: View {
                         } label: {
                             if stashingKRWNow {
                                 HStack {
-                                    Text("Stashing KRW to launchd...")
+                                    Text("正在暂存 KRW 到 launchd…")
                                     Spacer()
                                     ProgressView()
                                 }
                             } else {
-                                Text("Stash KRW to launchd now")
+                                Text("立即暂存 KRW 到 launchd")
                             }
                         }
                         .disabled(!mgr.dsready || mgr.rcrunning || stashingKRWNow)
@@ -255,7 +255,7 @@ struct SettingsView: View {
                 }
                 #endif
             }
-            .navigationTitle("Settings")
+            .navigationTitle("设置")
             .fileImporter(isPresented: $showkcacheimport, allowedContentTypes: [.data], allowsMultipleSelection: false) { result in
                 switch result {
                 case .success(let urls):
@@ -307,7 +307,7 @@ struct SettingsView: View {
         do {
             if fm.fileExists(atPath: kernelcacheDocPath.path) {
                 try fm.removeItem(at: kernelcacheDocPath)
-                mgr.logmsg("Deleted kernelcache from Documents")
+                mgr.logmsg("删除d kernelcache from Documents")
             }
         } catch {
             mgr.logmsg("Failed to delete kernelcache: \(error.localizedDescription)")
@@ -321,7 +321,7 @@ struct SettingsView: View {
             do {
                 if fm.fileExists(atPath: path) {
                     try fm.removeItem(atPath: path)
-                    mgr.logmsg("Deleted temp kernelcache: \(file)")
+                    mgr.logmsg("删除d temp kernelcache: \(file)")
                 }
             } catch {
                 mgr.logmsg("Failed to delete \(file): \(error.localizedDescription)")

@@ -119,7 +119,7 @@ struct FontPicker: View {
                         showimporter = true
                     }
                 } header: {
-                    Text("Settings")
+                    Text("设置")
                 } footer: {
                     Text("Some custom fonts will not work for app icons and other stuff, some will not work at all. If you want them to work, patch your .ttf [here](https://neonmodder123.github.io/lara-font-patcher/).")
                 }
@@ -470,7 +470,7 @@ struct FontRepoView: View {
                 Button("Add") {
                     Task { await repostore.addrepo(newrepourl) }
                 }
-                Button("Cancel", role: .cancel) {}
+                Button("取消", role: .cancel) {}
             } message: {
                 Text("Example: \n\(defaultrepo)")
             }

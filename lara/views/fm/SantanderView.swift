@@ -48,7 +48,7 @@ struct SantanderView: View {
                     VStack {
                         Image(systemName: "externaldrive.trianglebadge.exclamationmark")
                             .imageScale(.large)
-                        Text("File Manager Not Ready!")
+                        Text("文件管理器 Not Ready!")
                         Text("Go back to the homepage, click Run Exploit, and then click Initalize System.")
                             .multilineTextAlignment(.center)
                             .font(.subheadline)

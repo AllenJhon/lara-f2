@@ -225,7 +225,7 @@ final class laramgr: ObservableObject {
     func cancelRun() {
         guard dsrunning else { return }
         ds_request_cancel()
-        dsstatus = "Cancelling..."
+        dsstatus = "取消ling..."
         print("[run] cancel requested")
         fflush(stdout)
         logmsg("(ds) cancel requested")
@@ -816,7 +816,7 @@ final class laramgr: ObservableObject {
                 return false
             }
         } catch {
-            logmsg("Error with Pocket Poster Helper: \(error.localizedDescription)")
+            logmsg("错误 with Pocket Poster Helper: \(error.localizedDescription)")
             return false
         }
     }
@@ -856,7 +856,7 @@ final class laramgr: ObservableObject {
 
             }
         } catch {
-            logmsg("Error getting app list: \(error.localizedDescription)")
+            logmsg("错误 getting app list: \(error.localizedDescription)")
             return nil
         }
         return appList

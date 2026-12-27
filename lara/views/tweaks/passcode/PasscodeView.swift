@@ -218,7 +218,7 @@ struct PasscodeView: View {
                     .disabled(selectedKeys.isEmpty || processing || passcodeThemeManager.isApplying)
                     if !statusMessage.isEmpty {
                         Text(statusMessage)
-                            .foregroundColor(statusMessage.contains("Error") ? .red : .green)
+                            .foregroundColor(statusMessage.contains("错误") ? .red : .green)
                             .font(.footnote)
                     }
                 }
@@ -258,7 +258,7 @@ struct PasscodeView: View {
             guard let url = urls.first else { return }
             importPassthmFile(url: url)
         case .failure(let error):
-            statusMessage = "Error: \(error.localizedDescription)"
+            statusMessage = "错误: \(error.localizedDescription)"
         }
     }
     
@@ -299,7 +299,7 @@ struct PasscodeView: View {
             } catch {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Error: \(error.localizedDescription)"
+                    statusMessage = "错误: \(error.localizedDescription)"
                 }
             }
         }
@@ -403,7 +403,7 @@ struct PasscodeView: View {
     
     func applyTheme() {
         guard mgr.sbxready else {
-            statusMessage = "Error: SBX not ready"
+            statusMessage = "错误: SBX not ready"
             return
         }
 
@@ -414,7 +414,7 @@ struct PasscodeView: View {
             guard let basePath = resolveTelephonyBasePath() else {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Error: TelephonyUI cache not found"
+                    statusMessage = "错误: TelephonyUI cache not found"
                 }
                 return
             }
@@ -423,7 +423,7 @@ struct PasscodeView: View {
             guard let enumerator = fm.enumerator(atPath: basePath) else {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Error: failed to enumerate cache"
+                    statusMessage = "错误: failed to enumerate cache"
                 }
                 return
             }
@@ -497,7 +497,7 @@ struct PasscodeView: View {
                 passcodeThemeManager.progress = 1.0
 
                 if failCount == 0 {
-                    passcodeThemeManager.message = "Done"
+                    passcodeThemeManager.message = "完成"
                     statusMessage = "applied \(successCount) file(s)"
                 } else {
                     passcodeThemeManager.message = "Completed with errors"
@@ -530,7 +530,7 @@ struct PasscodeView: View {
     
     func restoreTheme() {
         guard mgr.sbxready else {
-            statusMessage = "Error: SBX not ready"
+            statusMessage = "错误: SBX not ready"
             return
         }
         processing = true
@@ -540,7 +540,7 @@ struct PasscodeView: View {
             guard let basePath = resolveTelephonyBasePath() else {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Error: TelephonyUI cache not found"
+                    statusMessage = "错误: TelephonyUI cache not found"
                 }
                 return
             }
@@ -556,7 +556,7 @@ struct PasscodeView: View {
             } catch {
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Error: \(error.localizedDescription)"
+                    statusMessage = "错误: \(error.localizedDescription)"
                 }
             }
         }

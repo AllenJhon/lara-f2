@@ -69,7 +69,7 @@ struct ShowHiddenIconsView: View {
                     Button {
                         Alertinator.shared.alert(
                             title: "Remove Preference",
-                            body: "Deletes the SBIconVisibility key from GlobalPreferences instead of writing false. This restores the default preference value. If SpringBoard has already cached the old state, you may still need to rebuild the Application State DB and reboot."
+                            body: "删除s the SBIconVisibility key from GlobalPreferences instead of writing false. This restores the default preference value. If SpringBoard has already cached the old state, you may still need to rebuild the Application State DB and reboot."
                         )
                     } label: {
                         Image(systemName: "info.circle")
@@ -111,7 +111,7 @@ struct ShowHiddenIconsView: View {
             Text(status ?? "")
         }
         .alert("Rebuild Application State DB?", isPresented: $confirmRebuildDB) {
-            Button("Cancel", role: .cancel) {}
+            Button("取消", role: .cancel) {}
             Button("Rebuild", role: .destructive) {
                 rebuildApplicationStateDB()
             }

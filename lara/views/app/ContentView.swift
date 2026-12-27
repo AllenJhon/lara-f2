@@ -56,7 +56,7 @@ struct ContentView: View {
     private var AlertsSection: some View {
         Section {
             if !mgr.hasOffsets {
-                PlainAlert(title: "No offsets found!", icon: "exclamationmark.triangle.fill", text: "Kernelcache offsets are missing. Click \"Run Exploit\" and then fetch the offsets.")
+                PlainAlert(title: "No offsets found!", icon: "exclamationmark.triangle.fill", text: "Kernelcache offsets are missing. Click \"运行漏洞利用\" and then fetch the offsets.")
             }
         }
     }
@@ -83,14 +83,14 @@ struct ContentView: View {
                     Image(systemName: "xmark.circle")
                 }
             }) {
-                Button((mgr.dsattempted && mgr.dsfailed) ? "Retry Exploit" : "Run Exploit", action: {
+                Button((mgr.dsattempted && mgr.dsfailed) ? "Retry Exploit" : "运行漏洞利用", action: {
                     offsets_init()
                     mgr.run()
                 })
                 .disabled(mgr.dsready || mgr.dsrunning || isdebugged())
             }
             if mgr.dsrunning {
-                Button("Cancel Exploit", role: .destructive) {
+                Button("取消 Exploit", role: .destructive) {
                     mgr.cancelRun()
                 }
             }
@@ -125,12 +125,12 @@ struct ContentView: View {
                 } label: {
                     if dlingkcache {
                         HStack {
-                            Text("Fetching Kernelcache...")
+                            Text("正在获取内核缓存…")
                             Spacer()
                             ProgressView()
                         }
                     } else {
-                        Text("Fetch Kernelcache")
+                        Text("获取内核缓存")
                     }
                 }
                 .disabled(dlingkcache || !mgr.dsready)
@@ -141,7 +141,7 @@ struct ContentView: View {
                             Image(systemName: "checkmark.circle")
                         } else if mgr.vfsrunning || mgr.sbxrunning {
                             HStack {
-                                Text("Running...")
+                                Text("运行中…")
                                 ProgressView()
                             }
                         } else if (mgr.vfsattempted && mgr.vfsfailed) || (mgr.sbxattempted && mgr.sbxfailed) {
@@ -185,7 +185,7 @@ struct ContentView: View {
                             Image(systemName: "checkmark.circle")
                         } else if mgr.sbxrunning {
                             HStack {
-                                Text("Running...")
+                                Text("运行中…")
                                 ProgressView()
                             }
                         } else if mgr.sbxattempted && mgr.sbxfailed {
@@ -203,7 +203,7 @@ struct ContentView: View {
             HeaderLabel(text: "Kernel Read Write", icon: "externaldrive")
         } footer: {
             if isdebugged() {
-                Text("Not available while a debugger is attached.")
+                Text("连接调试器时不可用。")
             }
         }
     }
@@ -218,7 +218,7 @@ struct ContentView: View {
                         Image(systemName: "checkmark.circle")
                     } else if mgr.rcrunning {
                         HStack {
-                            Text("Running...")
+                            Text("运行中…")
                             ProgressView()
                         }
                     } else if mgr.rcfailed {
@@ -251,16 +251,16 @@ struct ContentView: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     if let error = mgr.rcLastError ?? mgr.sbProc?.lastError {
-                        Text("Error: \(error)")
+                        Text("错误: \(error)")
                             .foregroundColor(.red)
                     }
                     if RemoteCall.isLiveContainerRuntime() && !RemoteCall.isLiveProcessRuntime() {
                         Text("RemoteCall needs a PAC-enabled LiveContainer launch context. The main exploit may still work when RemoteCall is unavailable.")
                     }
                     if isdebugged() {
-                        Text("Not available when a debugger is attached.")
+                        Text("连接调试器时不可用。")
                     }
-                    Text("RemoteCall is relatively unstable and may not work properly.")
+                    Text("RemoteCall 相对不稳定，可能无法正常工作。")
                     if isIOS16() {
                         Text("iOS 16 tip: Open Control Center after tapping Initialize RemoteCall. This significantly improves the success rate and speed.")
                             .fontWeight(.semibold)

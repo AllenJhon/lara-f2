@@ -108,7 +108,7 @@ struct PasscodeRepoView: View {
                 Button("Add") {
                     Task { await gallery.addRepo(newRepoURL) }
                 }
-                Button("Cancel", role: .cancel) {}
+                Button("取消", role: .cancel) {}
             } message: {
                 Text("Enter the URL to a passcode theme repo JSON.")
             }

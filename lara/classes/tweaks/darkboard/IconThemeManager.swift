@@ -816,7 +816,7 @@ struct IconThemeFixupView: View {
 
                 Spacer()
 
-                Button(manager.isFixingUp ? "Please wait" : "Close") {
+                Button(manager.isFixingUp ? "Please wait" : "关闭") {
                     manager.dismissFixupSheet()
                 }
                 .buttonStyle(.borderedProminent)

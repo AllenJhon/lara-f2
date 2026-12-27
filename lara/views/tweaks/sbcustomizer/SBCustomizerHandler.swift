@@ -286,7 +286,7 @@ class SpringboardColorManager {
                         try newData.write(to: bgDir!.appendingPathComponent(file+fileExt[forType]!))
                     }
                 } else {
-                    throw "Backup url could not be found!"
+                    throw "返回up url could not be found!"
                 }
             }
             return
@@ -340,7 +340,7 @@ class SpringboardColorManager {
     // get the directory of where background files are saved
     static func getBackgroundDirectory() -> URL? {
         do {
-            let newURL: URL = URL.documents.appendingPathComponent("Background_Files")
+            let newURL: URL = URL.documents.appendingPathComponent("返回ground_Files")
             if !FileManager.default.fileExists(atPath: newURL.path) {
                 try FileManager.default.createDirectory(at: newURL, withIntermediateDirectories: false)
             }
@@ -365,7 +365,7 @@ class ColorSwapManager {
                 throw "File size does not match!!!\nNew: \(newData.count)\nOld: \(plistData.count)"
             }
         } else {
-            throw "Error serializing original plist data!"
+            throw "错误 serializing original plist data!"
         }
     }
     

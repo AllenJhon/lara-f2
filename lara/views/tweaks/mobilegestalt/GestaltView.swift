@@ -349,7 +349,7 @@ struct GestaltView: View {
             .sheet(isPresented: $mgShowFileSheet) {
                 GestaltFileView()
             }
-            .alert("Warning", isPresented: $showgestaltwarn) {
+            .alert("警告", isPresented: $showgestaltwarn) {
                 Button("Alright.", role: .cancel) {
                     showgestaltwarn = false
                     gestaltwarn = false
@@ -535,7 +535,7 @@ struct GestaltView: View {
             return false
         }, set: { enabled in
             if enabled {
-                Alertinator.shared.alert(title: "Warning!", body: "This is a very dangerous tweak to use! If you use an alphanumeric passcode, DO NOT USE THIS TWEAK AT ALL! Please do not turn off \"Show Dock In Stage Manager\" or your device will BOOTLOOP when rotating to landscape! With these two things in mind, you may experience general instability, or other major issues such as app data randomly disappearing. But I guess some funny multitasking features that still make the device relatively unusable are cool? Whatever dude, I'm not here to tell you how to use your own device.")
+                Alertinator.shared.alert(title: "警告!", body: "This is a very dangerous tweak to use! If you use an alphanumeric passcode, DO NOT USE THIS TWEAK AT ALL! Please do not turn off \"Show Dock In Stage Manager\" or your device will BOOTLOOP when rotating to landscape! With these two things in mind, you may experience general instability, or other major issues such as app data randomly disappearing. But I guess some funny multitasking features that still make the device relatively unusable are cool? Whatever dude, I'm not here to tell you how to use your own device.")
             }
             cacheData.mutableBytes.storeBytes(of: enabled ? 3 : 1, toByteOffset: valueOffset, as: Int.self)
             for key in keys {
@@ -560,7 +560,7 @@ struct GestaltView: View {
             },
             set: { enabled in
                 if enabled {
-                    Alertinator.shared.alert(title: "Warning!", body: "Please do not use this feature to bypass region restrictions that would equate to breaking regional laws (e.g. disabling the camera shutter sound). We will NOT be held responsible for enabling any illegal activites!")
+                    Alertinator.shared.alert(title: "警告!", body: "Please do not use this feature to bypass region restrictions that would equate to breaking regional laws (e.g. disabling the camera shutter sound). We will NOT be held responsible for enabling any illegal activites!")
                     cacheExtra["h63QSdBCiT/z0WU6rdQv6Q"] = "US"
                     cacheExtra["zHeENZu+wbg7PUprwNwBWg"] = "LL/A"
                 } else {

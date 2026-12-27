@@ -119,13 +119,13 @@ struct VarCleanView: View {
         .task {
             await refresh()
         }
-        .alert("Delete Selected Items?", isPresented: $showdeleteconfirm) {
-            Button("Cancel", role: .cancel) {}
-            Button("Delete", role: .destructive) {
+        .alert("删除 Selected Items?", isPresented: $showdeleteconfirm) {
+            Button("取消", role: .cancel) {}
+            Button("删除", role: .destructive) {
                 Task { await deleteselected() }
             }
         } message: {
-            Text("Delete \(selectedcount) matched path\(selectedcount == 1 ? "" : "s")?")
+            Text("删除 \(selectedcount) matched path\(selectedcount == 1 ? "" : "s")?")
         }
     }
 
@@ -185,9 +185,9 @@ struct VarCleanView: View {
         }
 
         if failures.isEmpty {
-            statusmsg = "Deleted \(deletedcount) path\(deletedcount == 1 ? "" : "s")."
+            statusmsg = "删除d \(deletedcount) path\(deletedcount == 1 ? "" : "s")."
         } else {
-            statusmsg = "Deleted \(deletedcount) path\(deletedcount == 1 ? "" : "s"), failed \(failures.count)."
+            statusmsg = "删除d \(deletedcount) path\(deletedcount == 1 ? "" : "s"), failed \(failures.count)."
         }
 
         await refresh()
