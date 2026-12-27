@@ -18,14 +18,14 @@ public class Alertinator {
         Task { @MainActor in
             alertController = UIAlertController(title: title, message: body, preferredStyle: .alert)
             if showCancel {
-                alertController?.addAction(.init(title: "OK", style: .cancel))
+                alertController?.addAction(.init(title: "确定", style: .cancel))
             }
             alertController?.view.tintColor = UIColor(named: "AccentColor")
             self.present(alertController!)
         }
     }
     
-    public func alert(title: String, body: String, showCancel: Bool = true, actionLabel: String = "OK", action: @escaping () -> Void) {
+    public func alert(title: String, body: String, showCancel: Bool = true, actionLabel: String = "确定", action: @escaping () -> Void) {
         Task { @MainActor in
             alertController = UIAlertController(title: title, message: body, preferredStyle: .alert)
             alertController?.addAction(.init(title: actionLabel, style: .default) { _ in
@@ -52,7 +52,7 @@ public class Alertinator {
                     }
                 })
             }
-            alertController?.addAction(UIAlertAction(title: "OK", style: .default) { _ in
+            alertController?.addAction(UIAlertAction(title: "确定", style: .default) { _ in
                 let field = self.alertController?.textFields?.first
                 Task {
                     await completion(field?.text)

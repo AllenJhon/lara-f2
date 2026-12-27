@@ -17,7 +17,7 @@ public struct PlainToggle: View {
     var maxSupportedVersion: Double
     @Binding var isOn: Bool
     
-    public init(text: String, icon: String = "", infoType: ToggleInfoType = .none, infoTitle: String = "Information", infoMessage: String = "", minSupportedVersion: Double = 0.0, maxSupportedVersion: Double = 100.0, isOn: Binding<Bool>) {
+    public init(text: String, icon: String = "", infoType: ToggleInfoType = .none, infoTitle: String = "信息", infoMessage: String = "", minSupportedVersion: Double = 0.0, maxSupportedVersion: Double = 100.0, isOn: Binding<Bool>) {
         self.text = text
         self.icon = icon
         self.infoType = infoType

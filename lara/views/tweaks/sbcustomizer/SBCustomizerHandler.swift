@@ -123,7 +123,7 @@ class SpringboardColorManager {
                         throw "failed to overwrite with replacement file!"
                     }
                 } else {
-                    throw "No file resource was found!"
+                    throw "未找到文件资源！"
                 }
             }
         } else {
@@ -214,7 +214,7 @@ class SpringboardColorManager {
                 }
             }
         } else {
-            throw "Could not find the background files directory!"
+            throw "找不到背景文件目录！"
         }
     }
     
@@ -291,7 +291,7 @@ class SpringboardColorManager {
             }
             return
         } else {
-            throw "Could not find the background files directory!"
+            throw "找不到背景文件目录！"
         }
     }
     
@@ -303,7 +303,7 @@ class SpringboardColorManager {
                 try FileManager.default.removeItem(at: path)
             }
         } else {
-            throw "Could not find the background files directory!"
+            throw "找不到背景文件目录！"
         }
     }
     
@@ -320,7 +320,7 @@ class SpringboardColorManager {
                         newData = try Data(contentsOf: bgDir!.appendingPathComponent(file + fileExt[forType]!))
                     }
                     if newData == nil {
-                        throw "No color files found!"
+                        throw "未找到颜色文件！"
                     }
                     // overwrite file
                     let result = laramgr.shared.lara_overwritefile(target: "\(fileFolders[forType]!)\(file)\(fileExt[forType]!)", data: newData!)
@@ -426,7 +426,7 @@ class ColorSwapManager {
 func addEmptyData(matchingSize: Int, to plist: [String: Any]) throws -> Data {
     var newPlist = plist
     // create the new data
-    guard var newData = try? PropertyListSerialization.data(fromPropertyList: newPlist, format: .binary, options: 0) else { throw "Unable to get data" }
+    guard var newData = try? PropertyListSerialization.data(fromPropertyList: newPlist, format: .binary, options: 0) else { throw "无法获取数据" }
     // add data if too small
     // while loop to make data match because recursive function didn't work
     // very slow, will hopefully improve
@@ -450,7 +450,7 @@ func addEmptyData(matchingSize: Int, to plist: [String: Any]) throws -> Data {
             newData = try PropertyListSerialization.data(fromPropertyList: newPlist, format: .binary, options: 0)
         } catch {
             newDataSize = -1
-            print("ERROR SERIALIZING DATA")
+            print("数据序列化错误")
             break
         }
         newDataSize = newData.count

@@ -49,7 +49,7 @@ struct SantanderView: View {
                         Image(systemName: "externaldrive.trianglebadge.exclamationmark")
                             .imageScale(.large)
                         Text("文件管理器 Not Ready!")
-                        Text("Go back to the homepage, click Run Exploit, and then click Initalize System.")
+                        Text("返回主页，点运行漏洞利用，再点初始化系统。")
                             .multilineTextAlignment(.center)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)

@@ -70,43 +70,43 @@ struct santanderinfosheet: View {
                     }
                 }
                 
-                Section(header: HeaderLabel(text: "File Information", icon: "info.circle")) {
+                Section(header: HeaderLabel(text: "文件信息", icon: "info.circle")) {
                     LabeledContent("UTType") {
                         Text(file.uttype)
                     }
-                    LabeledContent("Creation Date") {
+                    LabeledContent("创建日期") {
                         Text(file.created)
                     }
-                    LabeledContent("Last Modified") {
+                    LabeledContent("最后修改") {
                         Text(file.modified)
                     }
-                    LabeledContent("Symlink") {
+                    LabeledContent("符号链接") {
                         Image(systemName: file.isSymlink ? "checkmark" : "xmark")
                     }
                 }
                 
-                Section(header: HeaderLabel(text: "Permissions", icon: "shield")) {
-                    LabeledContent("POSIX Permissions") {
+                Section(header: HeaderLabel(text: "权限", icon: "shield")) {
+                    LabeledContent("POSIX 权限") {
                         Text(file.posixPerms)
                     }
-                    LabeledContent("Owner") {
+                    LabeledContent("所有者") {
                         Text(file.owner)
                     }
-                    LabeledContent("Group") {
+                    LabeledContent("用户组") {
                         Text(file.group)
                     }
-                    LabeledContent("Readable") {
+                    LabeledContent("可读") {
                         Image(systemName: file.readable ? "checkmark" : "xmark")
                     }
-                    LabeledContent("Writable") {
+                    LabeledContent("可写") {
                         Image(systemName: file.writable ? "checkmark" : "xmark")
                     }
-                    LabeledContent("Executable") {
+                    LabeledContent("可执行") {
                         Image(systemName: file.executable ? "checkmark" : "xmark")
                     }
                 }
             }
-            .navigationTitle("File Info")
+            .navigationTitle("文件信息")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: {
@@ -176,18 +176,18 @@ struct santandernewfilesheet: View {
         NavigationStack {
             Form {
                 Section(itemname) {
-                    TextField("Filename", text: $name)
+                    TextField("文件名", text: $name)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                 }
 
-                Section("Contents") {
+                Section("内容") {
                     TextEditor(text: $text)
                         .frame(minHeight: 180)
                         .font(.system(.body, design: .monospaced))
                 }
             }
-            .navigationTitle("Create File")
+            .navigationTitle("新建文件")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -196,7 +196,7 @@ struct santandernewfilesheet: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Create") {
+                    Button("创建") {
                         apply(name, text)
                         dismiss()
                     }
@@ -223,7 +223,7 @@ struct santanderchmodsheet: View {
                         .font(.system(.body, design: .monospaced))
                 }
             }
-            .navigationTitle("Chmod")
+            .navigationTitle("改权限")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -232,7 +232,7 @@ struct santanderchmodsheet: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Apply") {
+                    Button("应用") {
                         guard let mode = UInt16(text, radix: 8) else { return }
                         apply(mode)
                         dismiss()
@@ -256,13 +256,13 @@ struct santanderchownsheet: View {
         NavigationStack {
             Form {
                 Section(item.name) {
-                    TextField("UID (e.g. 501)", text: $uid)
+                    TextField("UID（如 501）", text: $uid)
                         .keyboardType(.numberPad)
-                    TextField("GID (e.g. 501)", text: $gid)
+                    TextField("GID（如 501）", text: $gid)
                         .keyboardType(.numberPad)
                 }
             }
-            .navigationTitle("Chown")
+            .navigationTitle("改所有者")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -271,7 +271,7 @@ struct santanderchownsheet: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Apply") {
+                    Button("应用") {
                         guard let uid = UInt32(uid), let gid = UInt32(gid) else { return }
                         apply(uid, gid)
                         dismiss()

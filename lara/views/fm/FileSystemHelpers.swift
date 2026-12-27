@@ -63,7 +63,7 @@ enum santanderfs {
     }
 
     static func listdir(item: santanderitem, readsbx: Bool) -> santanderlisting {
-        guard item.isdir else { return santanderlisting(items: [], empty: "Not a directory.") }
+        guard item.isdir else { return santanderlisting(items: [], empty: "不是目录。") }
 
         if readsbx {
             return listsbx(item: item)
@@ -71,10 +71,10 @@ enum santanderfs {
 
         let mgr = laramgr.shared
         guard mgr.vfsready else {
-            return santanderlisting(items: [], empty: "VFS not ready.")
+            return santanderlisting(items: [], empty: "VFS 未就绪。")
         }
         guard let entries = mgr.vfslistdir(path: item.path) else {
-            return santanderlisting(items: [], empty: "Unable to list directory.")
+            return santanderlisting(items: [], empty: "无法列出目录。")
         }
 
         let items = entries.map { entry in
@@ -82,7 +82,7 @@ enum santanderfs {
             return santanderitem(path: full, isdir: entry.isDir)
         }
 
-        return santanderlisting(items: items, empty: items.isEmpty ? "Directory is empty." : nil)
+        return santanderlisting(items: items, empty: items.isEmpty ? "目录为空。" : nil)
     }
 
     static func listsbx(item: santanderitem) -> santanderlisting {
@@ -90,10 +90,10 @@ enum santanderfs {
         var isdir = ObjCBool(false)
         let exists = fm.fileExists(atPath: item.path, isDirectory: &isdir)
         guard exists, isdir.boolValue else {
-            return santanderlisting(items: [], empty: "Directory no longer exists.")
+            return santanderlisting(items: [], empty: "目录已不存在。")
         }
         guard fm.isReadableFile(atPath: item.path) else {
-            return santanderlisting(items: [], empty: "Cannot list directory (missing permissions).")
+            return santanderlisting(items: [], empty: "无法列出目录（权限不足）。")
         }
 
         do {
@@ -139,13 +139,13 @@ enum santanderfs {
                 return santanderitem(path: full, isdir: isdir.boolValue, display: display, isApp: isApp, appUDID: appUDID)
             }
 
-            return santanderlisting(items: items, empty: items.isEmpty ? "Directory is empty." : nil)
+            return santanderlisting(items: items, empty: items.isEmpty ? "目录为空。" : nil)
         } catch {
             let err = error as NSError
             if err.domain == NSCocoaErrorDomain && err.code == NSFileReadNoPermissionError {
-                return santanderlisting(items: [], empty: "Cannot list directory (missing permissions).")
+                return santanderlisting(items: [], empty: "无法列出目录（权限不足）。")
             }
-            return santanderlisting(items: [], empty: "Unable to list directory: \(err.localizedDescription)")
+            return santanderlisting(items: [], empty: "无法列出目录：\(err.localizedDescription)")
         }
     }
 
@@ -178,9 +178,9 @@ enum santanderfs {
     static func emptymessage(shown: [santanderitem], all: [santanderitem], query: String, showhidden: Bool, fallback: String?) -> String? {
         guard shown.isEmpty else { return nil }
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !q.isEmpty { return "No matching items." }
-        if !showhidden && !all.isEmpty { return "No visible items. Enable hidden files to show dotfiles." }
-        return fallback ?? "Directory is empty."
+        if !q.isEmpty { return "无匹配项目。" }
+        if !showhidden && !all.isEmpty { return "没有可见项目。开启显示隐藏文件可查看点文件。" }
+        return fallback ?? "目录为空。"
     }
 
     static func recsearchsbx(root: String, query: String) -> [santanderitem] {
@@ -470,17 +470,17 @@ enum santanderfs {
         let keys: Set<URLResourceKey> = [.contentTypeKey, .isSymbolicLinkKey, .isAliasFileKey, .fileSizeKey]
         if let values = try? url.resourceValues(forKeys: keys) {
             if let type = values.contentType {
-                lines.append("UTType: \(type.identifier)")
+                lines.append("UTType：\(type.identifier)")
             }
             if let size = values.fileSize {
-                lines.append("Size: \(size) bytes")
+                lines.append("大小：\(size) 字节")
             }
             if let sym = values.isSymbolicLink {
                 lines.append("Symlink: \(sym ? "yes" : "no")")
             }
             if values.isSymbolicLink == true,
                let target = try? fm.destinationOfSymbolicLink(atPath: path) {
-                lines.append("Symlink target: \(target)")
+                lines.append("符号链接目标：\(target)")
             }
             if let alias = values.isAliasFile {
                 lines.append("Alias file: \(alias ? "yes" : "no")")
@@ -489,13 +489,13 @@ enum santanderfs {
 
         if let attrs = try? fm.attributesOfItem(atPath: path) {
             if let filetype = attrs[.type] as? FileAttributeType {
-                lines.append("File attribute type: \(filetype.rawValue)")
+                lines.append("文件属性类型：\(filetype.rawValue)")
             }
             if let owner = attrs[.ownerAccountName] as? String {
-                lines.append("Owner: \(owner)")
+                lines.append("所有者：\(owner)")
             }
             if let group = attrs[.groupOwnerAccountName] as? String {
-                lines.append("Group: \(group)")
+                lines.append("用户组：\(group)")
             }
             if let perms = attrs[.posixPermissions] as? NSNumber {
                 lines.append(String(format: "POSIX perms: %04o", perms.intValue))

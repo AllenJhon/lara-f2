@@ -40,10 +40,10 @@ struct VarCleanView: View {
 
     var body: some View {
         List {
-            Section("Status") {
+            Section("状态") {
                 Text(cleanupok
-                     ? "Cleanup enabled via sandbox escape."
-                     : "Detection only. Escape the sandbox to delete matched paths.")
+                     ? "已通过沙盒逃逸启用清理。"
+                     : "仅检测。沙盒逃逸后可删除匹配路径。")
                     .foregroundColor(.secondary)
 
                 if let statusmsg, !statusmsg.isEmpty {
@@ -54,8 +54,8 @@ struct VarCleanView: View {
             }
 
             if groups.isEmpty && !isrefreshing {
-                Section("Matches") {
-                    Text("No blacklisted residue from VarCleanRules.json was found.")
+                Section("匹配项") {
+                    Text("未发现 VarCleanRules.json 中的黑名单残留。")
                         .foregroundColor(.secondary)
                 }
             } else {
@@ -105,12 +105,12 @@ struct VarCleanView: View {
                 }
                 .disabled(isrefreshing || isdeleting)
 
-                Button(selectedcount == 0 ? "Select All" : "Clear") {
+                Button(selectedcount == 0 ? "全选" : "清空") {
                     toggleselection()
                 }
                 .disabled(!cleanupok || groups.isEmpty || isdeleting)
 
-                Button("Clean") {
+                Button("清理") {
                     showdeleteconfirm = true
                 }
                 .disabled(!cleanupok || selectedcount == 0 || isdeleting)

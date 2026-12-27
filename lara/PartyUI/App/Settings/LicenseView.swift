@@ -23,7 +23,7 @@ public struct LicenseView: View {
                     }
                 }
             }
-            .navigationTitle("Licenses")
+            .navigationTitle("许可证")
         }
         .onAppear {
             licenseDict = getLicenseDict()

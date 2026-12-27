@@ -18,7 +18,7 @@ private let passcodeThemeStorageRoot = URL(
 )
 
 private let passcodeBackupDir = passcodeThemeStorageRoot
-    .appendingPathComponent("Originals", isDirectory: true)
+    .appendingPathComponent("原始文件", isDirectory: true)
 
 struct PasscodeKey: Identifiable {
     let id: String
@@ -77,7 +77,7 @@ final class PasscodeThemeManager: ObservableObject {
         let fm = FileManager.default
         guard let enumerator = fm.enumerator(atPath: basePath) else {
             throw NSError(domain: "PasscodeTheme", code: 3,
-                          userInfo: [NSLocalizedDescriptionKey: "Failed to enumerate cache"])
+                          userInfo: [NSLocalizedDescriptionKey: "枚举缓存失败"])
         }
 
         var allTargets: [String] = []
@@ -176,8 +176,8 @@ struct PasscodeView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(header: Text("Import Theme")) {
-                    NavigationLink("Explore") {
+                Section(header: Text("导入主题")) {
+                    NavigationLink("浏览") {
                         PasscodeExploreView(mgr: mgr) { url in
                             importPassthmFile(url: url)
                         }
@@ -211,8 +211,8 @@ struct PasscodeView: View {
                     }
                 }
                 
-                Section(header: Text("Apply")) {
-                    Button("Apply Passcode Theme") {
+                Section(header: Text("应用")) {
+                    Button("应用密码主题") {
                         applyTheme()
                     }
                     .disabled(selectedKeys.isEmpty || processing || passcodeThemeManager.isApplying)
@@ -223,16 +223,16 @@ struct PasscodeView: View {
                     }
                 }
                 
-                Section(header: Text("Danger Zone")) {
-                    Button("Clear All Keys", role: .destructive) {
+                Section(header: Text("危险区")) {
+                    Button("清除全部键", role: .destructive) {
                         selectedKeys.removeAll()
                     }
-                    Button("Restore Original Icons", role: .destructive) { restoreTheme() }
+                    Button("恢复原始图标", role: .destructive) { restoreTheme() }
                     .disabled(processing || passcodeThemeManager.isApplying)
                 }
             }
             .headerProminence(.increased)
-            .navigationTitle("Passcode Theme")
+            .navigationTitle("密码主题")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $showImagePicker) { keyId in
                 ImagePicker(imageData: $selectedKeys[keyId])
@@ -264,7 +264,7 @@ struct PasscodeView: View {
     
     func importPassthmFile(url: URL) {
         processing = true
-        statusMessage = "Importing theme..."
+        statusMessage = "导入主题中…"
         
         DispatchQueue.global(qos: .userInitiated).async {
             let accessing = url.startAccessingSecurityScopedResource()
@@ -294,7 +294,7 @@ struct PasscodeView: View {
                         selectedKeys[keyId] = imageData
                     }
                     processing = false
-                    statusMessage = "Imported \(extractedKeys.count) key(s)"
+                    statusMessage = "已导入 \(extractedKeys.count) 个键"
                 }
             } catch {
                 DispatchQueue.main.async {
@@ -500,7 +500,7 @@ struct PasscodeView: View {
                     passcodeThemeManager.message = "完成"
                     statusMessage = "applied \(successCount) file(s)"
                 } else {
-                    passcodeThemeManager.message = "Completed with errors"
+                    passcodeThemeManager.message = "完成，但有错误"
                     statusMessage = "applied \(successCount), failed \(failCount)\n\n\(errors.joined(separator: "\n"))"
                 }
             }
@@ -551,7 +551,7 @@ struct PasscodeView: View {
                 }
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Originals restored"
+                    statusMessage = "原始文件已恢复"
                 }
             } catch {
                 DispatchQueue.main.async {

@@ -154,7 +154,7 @@ struct entry: Identifiable {
 struct SystemColor: View {
     @ObservedObject var mgr: laramgr
     @State private var entries: [entry] = []
-    @State private var status = "Not loaded"
+    @State private var status = "未加载"
     @State private var ogdata: Data?
     @State private var parsedentries: [carcolorentry] = []
     
@@ -232,7 +232,7 @@ struct SystemColor: View {
                         }
                     }
                 } header: {
-                    Text("Credits")
+                    Text("致谢")
                 }
             }
             .navigationTitle("SystemColors")
@@ -272,17 +272,17 @@ struct SystemColor: View {
                 )
             }
 
-            status = "Loaded \(entries.count) colors"
+            status = "已加载 \(entries.count) 种颜色"
 
         } catch {
-            status = "Failed: \(error.localizedDescription)"
+            status = "失败：\(error.localizedDescription)"
             print(error)
         }
     }
 
     func apply() {
         guard var original = ogdata else {
-            status = "No original data"
+            status = "无原始数据"
             return
         }
 
@@ -309,7 +309,7 @@ struct SystemColor: View {
         }
 
         let res = mgr.lara_overwritefile(target: syspath, source: tmp)
-        status = res.ok ? "Patched!" : "Failed: \(res.message)"
+        status = res.ok ? "已修补！" : "失败：\(res.message)"
 
         try? FileManager.default.removeItem(atPath: tmp)
     }

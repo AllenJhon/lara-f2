@@ -40,25 +40,25 @@ struct WhitelistView: View {
                                 Text("Working...")
                             }
                         } else {
-                            Text("Refresh")
+                            Text("刷新")
                         }
                     }
                     .disabled(!mgr.sbxready || patching)
 
-                    Button("Patch (Empty Plist)") {
+                    Button("修补（空 Plist）") {
                         patchall()
                     }
                     .disabled(!mgr.sbxready || patching)
                 } header: {
-                    Text("Actions")
+                    Text("操作")
                 } footer: {
-                    Text("Overwrites MobileIdentityData blacklist files with an empty plist.")
+                    Text("用空 plist 覆盖 MobileIdentityData 黑名单文件。")
                 }
 
                 ForEach(files) { f in
                     Section {
                         ScrollView {
-                            Text(contents[f.path] ?? "(not loaded)")
+                            Text(contents[f.path] ?? "（未加载）")
                                 .font(.system(size: 13, design: .monospaced))
                                 .textSelection(.enabled)
                         }
@@ -70,9 +70,9 @@ struct WhitelistView: View {
                     }
                 }
             }
-            .navigationTitle("Whitelist")
-            .alert("Status", isPresented: .constant(status != nil)) {
-                Button("OK") { status = nil }
+            .navigationTitle("白名单")
+            .alert("状态", isPresented: .constant(status != nil)) {
+                Button("确定") { status = nil }
             } message: {
                 Text(status ?? "")
             }
@@ -129,7 +129,7 @@ struct WhitelistView: View {
         }
 
         if failures.isEmpty {
-            status = "Patched all files!"
+            status = "全部文件已修补！"
         } else {
             status = "Failed to patch: \(failures.joined(separator: ", "))"
         }
