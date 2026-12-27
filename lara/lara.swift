@@ -99,7 +99,7 @@ struct lara: App {
                 IconThemeFixupView()
             }
             .onAppear {
-                let isAutorun = CommandLine.arguments.contains("-autorun") || CommandLine.arguments.contains("-primtest") || CommandLine.arguments.contains("-rcprobe") || CommandLine.arguments.contains("-rctest") || CommandLine.arguments.contains("-rcdump2") || CommandLine.arguments.contains("-rcdump3") || CommandLine.arguments.contains("-lifetest") || CommandLine.arguments.contains("-sysinit") || CommandLine.arguments.contains("-sigtermtest")
+                let isAutorun = CommandLine.arguments.contains("-autorun") || CommandLine.arguments.contains("-primtest") || CommandLine.arguments.contains("-rcprobe") || CommandLine.arguments.contains("-rctest") || CommandLine.arguments.contains("-rcdump2") || CommandLine.arguments.contains("-rcdump3") || CommandLine.arguments.contains("-lifetest") || CommandLine.arguments.contains("-sysinit") || CommandLine.arguments.contains("-sigtermtest") || CommandLine.arguments.contains("-doubleinit")
                 gAutorunMode = isAutorun
                 if isAutorun {
                     let docsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!.path
@@ -187,6 +187,32 @@ struct lara: App {
                                                     exit(0)
                                                 }
                                             }
+                                        }
+                                    }
+                                    return
+                                }
+                                if CommandLine.arguments.contains("-doubleinit") {
+                                    print("[doubleinit] ds_run success=\(success ? 1 : 0) dsready=\(mgr.dsready)")
+                                    fflush(stdout)
+                                    if !success {
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { exit(1) }
+                                        return
+                                    }
+                                    DispatchQueue.global(qos: .userInitiated).async {
+                                        let vr1 = vfs_init()
+                                        let sr1 = sbx_escape(ds_get_our_proc())
+                                        print("[doubleinit] first vfs=\(vr1) ready=\(vfs_isready()) sbx=\(sr1)")
+                                        fflush(stdout)
+                                        ds_fini()
+                                        usleep(500_000)
+                                        let r2 = ds_run()
+                                        let vr2 = vfs_init()
+                                        let sr2 = sbx_escape(ds_get_our_proc())
+                                        print("[doubleinit] second ds_run=\(r2) vfs=\(vr2) ready=\(vfs_isready()) sbx=\(sr2)")
+                                        fflush(stdout)
+                                        DispatchQueue.main.async {
+                                            mgr.teardownForLifecycle(reason: "doubleinit-done", reinitAfter: false, waitSeconds: 10)
+                                            exit((r2 == 0 && vr2 == 0 && sr2 == 0) ? 0 : 2)
                                         }
                                     }
                                     return
