@@ -198,7 +198,7 @@ struct SystemColor: View {
                         }
                     }
                 } footer: {
-                    Text("[Respring](https://roooot.dev/respring.html) to apply. \n")
+                    Text("[注销重启](https://roooot.dev/respring.html)以应用。 \n")
                     + Text(status)
                 }
                 
@@ -218,7 +218,7 @@ struct SystemColor: View {
                             Text("Yupa")
                                 .font(.headline)
                             
-                            Text("The original [SystemColors Patcher](https://yupa-tt.github.io/SystemColor/).")
+                            Text("原版 [SystemColors 修补工具](https://yupa-tt.github.io/SystemColor/)。")
                                 .font(.subheadline)
                                 .foregroundColor(Color.secondary)
                         }

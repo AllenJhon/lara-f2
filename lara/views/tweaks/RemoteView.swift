@@ -304,7 +304,7 @@ struct RemoteView: View {
                     }
                     .disabled(mgr.eu1running || mgr.eu2running || mgr.eu1progress+mgr.eu2progress == 2)
                 } footer: {
-                    Text("Enables installing of EU/Japan Marketplace apps.")
+                    Text("允许安装欧盟/日本应用市场应用。")
                 }
                 .disabled(isdebugged() || mgr.rcrunning || !mgr.rcready)
             }
@@ -357,7 +357,7 @@ struct RemoteView: View {
                     HStack {
                         Text("超时")
                         Spacer()
-                        Text("\(customTimeoutMs) ms")
+                        Text("\(customTimeoutMs) 毫秒")
                             .foregroundColor(.secondary)
                             .monospacedDigit()
                     }

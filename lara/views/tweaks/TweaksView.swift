@@ -19,7 +19,7 @@ struct TweaksView: View {
                         .disabled(!mgr.rcready)
                     NavigationLink("液态玻璃", destination: LiquidGlassView())
                         .disabled(!mgr.vfsready)
-                    NavigationLink("SpringBoard Customizer", destination: SpringBoardView(mgr: mgr))
+                    NavigationLink("SpringBoard 自定义工具", destination: SpringBoardView(mgr: mgr))
                         .disabled(!mgr.vfsready)
                 }
                 
@@ -50,7 +50,7 @@ struct TweaksView: View {
                         .disabled(!mgr.sbxready)
                     NavigationLink("字体覆盖", destination: FontPicker(mgr: mgr))
                         .disabled(!mgr.vfsready)
-                    NavigationLink("SystemColor Patcher", destination: SystemColor(mgr: mgr))
+                    NavigationLink("SystemColor 修补工具", destination: SystemColor(mgr: mgr))
                         .disabled(!mgr.sbxready || !mgr.vfsready)
                 }
                 

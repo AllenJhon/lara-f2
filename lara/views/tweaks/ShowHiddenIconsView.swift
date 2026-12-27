@@ -46,7 +46,7 @@ struct ShowHiddenIconsView: View {
                 } label: {
                     if isLoading {
                         HStack {
-                            Text("Refreshing...")
+                            Text("正在刷新...")
                             Spacer()
                             ProgressView()
                         }
@@ -116,7 +116,7 @@ struct ShowHiddenIconsView: View {
                 rebuildApplicationStateDB()
             }
         } message: {
-            Text("This matches Nugget's \"Rebuild SpringBoard Application State DB\" option. It replaces SpringBoard's applicationState.db with an empty file so SpringBoard can rebuild it. You should reboot the device after applying. Respring may leave SpringBoard on a black screen. Rebuilding this DB can also reset some app/widget state, including widget configuration. Continue only if you accept that risk.")
+            Text("这与 Nugget 的“重建 SpringBoard 应用状态数据库”选项相同。它会用空文件替换 SpringBoard 的 applicationState.db，以便 SpringBoard 重建该数据库。应用后应重启设备。注销重启可能使 SpringBoard 停留在黑屏。重建此数据库还可能重置部分应用/小组件状态，包括小组件配置。仅当你接受该风险时才继续。")
         }
     }
 

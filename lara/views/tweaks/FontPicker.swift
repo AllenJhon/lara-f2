@@ -121,7 +121,7 @@ struct FontPicker: View {
                 } header: {
                     Text("设置")
                 } footer: {
-                    Text("Some custom fonts will not work for app icons and other stuff, some will not work at all. If you want them to work, patch your .ttf [here](https://neonmodder123.github.io/lara-font-patcher/).")
+                    Text("部分自定义字体无法用于应用图标等内容，有些则完全无法使用。如希望字体生效，请在[此处](https://neonmodder123.github.io/lara-font-patcher/)修补你的 .ttf 文件。")
                 }
                 
                 Section {
@@ -440,7 +440,7 @@ struct FontRepoView: View {
                 } header: {
                     Text("源")
                 } footer: {
-                    Text("Make a repo by forking the [template repo](https://github.com/rooootdev/larafonts/) on GitHub and adding your custom fonts there.")
+                    Text("在 GitHub 上复刻[模板仓库](https://github.com/rooootdev/larafonts/)并在其中添加自定义字体，即可创建仓库。")
                 }
             }
             .navigationTitle("字体源")

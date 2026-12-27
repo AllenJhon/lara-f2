@@ -350,7 +350,7 @@ struct GestaltView: View {
                 GestaltFileView()
             }
             .alert("警告", isPresented: $showgestaltwarn) {
-                Button("Alright.", role: .cancel) {
+                Button("好吧。", role: .cancel) {
                     showgestaltwarn = false
                     gestaltwarn = false
                 }

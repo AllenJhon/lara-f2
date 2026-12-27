@@ -134,7 +134,7 @@ struct SettingsView: View {
                     if (!mgr.hasOffsets && (!mgr.dsready || (!mgr.vfsready && !mgr.sbxready))) {
                         Text("NOTE: You will have to click \"运行漏洞利用\" before you can fetch kernelcache.\n\nDeleting and refetching kernelcache may fix some issues. Try doing this before opening a GitHub issue or asking for support in our [Discord](https://discord.gg/gw8PcRF3Jr) server.")
                     } else {
-                        Text("Deleting and refetching kernelcache may fix some issues. Try doing this before opening a GitHub issue or asking for support in our [Discord](https://discord.gg/gw8PcRF3Jr) server.")
+                        Text("删除并重新获取 kernelcache 可能解决一些问题。在提交 GitHub issue 或在我们的 [Discord](https://discord.gg/gw8PcRF3Jr) 服务器寻求支持前，请先尝试此方法。")
                     }
                 }
                 
@@ -159,7 +159,7 @@ struct SettingsView: View {
                                 .foregroundColor(.primary)
                             
                             Text("5. 提取内核：")
-                            Text("./ipsw extract --kernel [drag your ipsw here]")
+                            Text("./ipsw extract --kernel [将你的 ipsw 拖到这里]")
                                 .font(.system(.caption2, design: .monospaced))
                                 .textSelection(.enabled)
                                 .foregroundColor(.primary)

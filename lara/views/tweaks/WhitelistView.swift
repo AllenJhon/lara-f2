@@ -37,7 +37,7 @@ struct WhitelistView: View {
                         if patching {
                             HStack {
                                 ProgressView()
-                                Text("Working...")
+                                Text("处理中...")
                             }
                         } else {
                             Text("刷新")

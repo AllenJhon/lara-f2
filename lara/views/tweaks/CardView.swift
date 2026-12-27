@@ -121,7 +121,7 @@ struct CardView: View {
                     if working {
                         HStack {
                             ProgressView()
-                            Text("Scanning...")
+                            Text("正在扫描...")
                         }
                     } else {
                         Text("刷新")
@@ -131,7 +131,7 @@ struct CardView: View {
             } header: {
                 Text("操作")
             } footer: {
-                Text("Uses SBX first and falls back to VFS for overwrite.\nGet card images [here](https://dynalist.io/d/ldKY6rbMR3LPnWz4fTvf_HCh).")
+                Text("先使用 SBX，覆盖失败时回退到 VFS。\n在[此处](https://dynalist.io/d/ldKY6rbMR3LPnWz4fTvf_HCh)获取卡片图片。")
             }
 
             if cards.isEmpty {
@@ -182,7 +182,7 @@ struct CardView: View {
                             Text("drkm9743")
                                 .font(.headline)
 
-                            Text("Inspiration.")
+                            Text("灵感来源。")
                                 .font(.subheadline)
                                 .foregroundColor(Color.secondary)
                         }

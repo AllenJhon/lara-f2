@@ -147,7 +147,7 @@ struct DarkBoardView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
 
             if manager.themes.isEmpty {
-                Text("Import a folder, `.theme`, or `.zip` containing `IconBundles/<bundle-id>.png` icons.")
+                Text("导入包含 `IconBundles/<bundle-id>.png` 图标的文件夹、`.theme` 或 `.zip` 文件。")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding()

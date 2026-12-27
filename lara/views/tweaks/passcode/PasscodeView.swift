@@ -183,7 +183,7 @@ struct PasscodeView: View {
                         }
                     }
                     Button { showFilePicker = true } label: {
-                        Label("Import .passthm / .zip File", systemImage: "square.and.arrow.down")
+                        Label("导入 .passthm / .zip 文件", systemImage: "square.and.arrow.down")
                     }
                 }
                 Section {

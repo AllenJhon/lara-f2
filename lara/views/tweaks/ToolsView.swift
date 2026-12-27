@@ -45,7 +45,7 @@ struct ToolsView: View {
         List {
             if !mgr.dsready {
                 Section {
-                    Text("Kernel R/W is not ready. Run the exploit first.")
+                    Text("内核读写尚未就绪。请先运行漏洞利用程序。")
                         .foregroundColor(.secondary)
                 } header: {
                     Text("状态")
@@ -54,7 +54,7 @@ struct ToolsView: View {
 
             Section {
                 HStack {
-                    Text("ASLR:")
+                    Text("ASLR：")
                     
                     Spacer()
                     
@@ -87,7 +87,7 @@ struct ToolsView: View {
                 }
                 
                 HStack {
-                    Text("ourproc: ")
+                    Text("ourproc：")
                     Spacer()
                     Text(mgr.dsready ? String(format: "0x%llx", ds_get_our_proc()) : "N/A")
                         .foregroundColor(.secondary)
@@ -95,7 +95,7 @@ struct ToolsView: View {
                 }
                 
                 HStack {
-                    Text("ourtask: ")
+                    Text("ourtask：")
                     Spacer()
                     Text(mgr.dsready ? String(format: "0x%llx", ds_get_our_task()) : "N/A")
                         .foregroundColor(.secondary)
@@ -103,7 +103,7 @@ struct ToolsView: View {
                 }
                 
                 HStack {
-                    Text("UID:")
+                    Text("UID：")
 
                     Spacer()
 
@@ -120,7 +120,7 @@ struct ToolsView: View {
                 }
 
                 HStack {
-                    Text("PID:")
+                    Text("PID：")
                     Spacer()
 
                     Text("\(pid)")
